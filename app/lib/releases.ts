@@ -7,6 +7,9 @@ export type PublicRelease = {
   videoUrl: string;
   durationSeconds?: number;
   publishedAt: string;
+  creator?: string;
+  language?: string;
+  tags?: string[];
 };
 
 type ReleaseManifest = { releases?: PublicRelease[] };
@@ -31,4 +34,9 @@ export async function getPublicReleases(): Promise<PublicRelease[]> {
   } catch {
     return [];
   }
+}
+
+export async function getPublicRelease(slug: string): Promise<PublicRelease | undefined> {
+  const releases = await getPublicReleases();
+  return releases.find((release) => release.slug === slug);
 }

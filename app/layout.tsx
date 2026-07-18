@@ -5,7 +5,8 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.griotreels.com'),
   title: "Griot Reels | Stories That Stay",
   description: "Original serialized stories of sacrifice, love, faith, and the African diaspora.",
-  openGraph: { title: 'Griot Reels | Stories That Stay', description: 'Original serialized stories for a global audience.', images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Griot Reels - Stories That Stay' }] },
+  keywords: ['African cinema', 'diaspora stories', 'short-form cinema', 'Griot Reels', 'serialized stories'],
+  openGraph: { type: 'website', locale: 'en_US', siteName: 'Griot Reels', title: 'Griot Reels | Stories That Stay', description: 'Original serialized stories for a global audience.', images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Griot Reels - Stories That Stay' }] },
   twitter: { card: 'summary_large_image', title: 'Griot Reels | Stories That Stay', description: 'Original serialized stories for a global audience.', images: ['/og.png'] },
   icons: {
     icon: "/logo.png",

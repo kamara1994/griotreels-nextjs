@@ -8,6 +8,10 @@ import LogoCta from './components/LogoCta';
 import Footer from './components/Footer';
 import HomeEffects from './components/HomeEffects';
 import LatestReleases from './components/LatestReleases';
+import FeaturedRelease from './components/FeaturedRelease';
+import MakersCircle from './components/MakersCircle';
+import PressRoom from './components/PressRoom';
+import Questions from './components/Questions';
 import { getPublicReleases } from './lib/releases';
 
 export default async function Home() {
@@ -15,13 +19,17 @@ export default async function Home() {
   return <div id="page-wrapper">
     <HomeEffects />
     <Navbar />
-    <main style={{ position: 'relative', zIndex: 1, overflow: 'hidden' }}>
+    <main>
       <Hero />
+      <FeaturedRelease release={releases[0]} />
       <LatestReleases releases={releases} />
       <Series />
+      <MakersCircle />
       <ApiFlow />
       <Privacy />
       <Stats />
+      <Questions />
+      <PressRoom />
       <LogoCta />
       <Footer />
     </main>
