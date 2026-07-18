@@ -2,6 +2,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 78px; }
 body { margin: 0; background: var(--ink); color: var(--paper); font-family: 'Cormorant Garamond', serif; overflow-x: hidden; }
+.skip-link { position: fixed; top: -80px; left: 18px; z-index: 100; background: var(--gold); color: var(--ink); padding: 12px 16px; font: 10px 'Courier Prime', monospace; letter-spacing: 1px; text-decoration: none; }.skip-link:focus { top: 18px; }
 a { color: inherit; }
 .fade-up { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .fade-up.visible { opacity: 1; transform: none; }

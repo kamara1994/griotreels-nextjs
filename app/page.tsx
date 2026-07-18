@@ -22,7 +22,7 @@ export default async function Home() {
   return <div id="page-wrapper">
     <HomeEffects />
     <Navbar />
-    <main>
+    <main id="main-content">
       <Hero />
       <Premiere />
       <FeaturedRelease release={releases[0]} />
