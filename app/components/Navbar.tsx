@@ -1,10 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import StudioLink from './StudioLink';
 
 const links = [
   ['Releases', '/releases'],
   ['Series', '/#series'],
   ['Makers', '/#makers'],
+  ['Creators', '/creators'],
   ['Press', '/#press'],
 ];
 
@@ -17,6 +19,7 @@ export default function Navbar() {
     <nav className="site-nav" aria-label="Primary navigation">
       {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
       <a className="watch-link" href="https://tiktok.com/@GriotReels">WATCH ON TIKTOK <span>↗</span></a>
+      <StudioLink />
     </nav>
   </header>;
 }

@@ -12,6 +12,9 @@ import FeaturedRelease from './components/FeaturedRelease';
 import MakersCircle from './components/MakersCircle';
 import PressRoom from './components/PressRoom';
 import Questions from './components/Questions';
+import Premiere from './components/Premiere';
+import WatchCollections from './components/WatchCollections';
+import Waitlist from './components/Waitlist';
 import { getPublicReleases } from './lib/releases';
 
 export default async function Home() {
@@ -21,8 +24,10 @@ export default async function Home() {
     <Navbar />
     <main>
       <Hero />
+      <Premiere />
       <FeaturedRelease release={releases[0]} />
       <LatestReleases releases={releases} />
+      <WatchCollections releases={releases} />
       <Series />
       <MakersCircle />
       <ApiFlow />
@@ -30,6 +35,7 @@ export default async function Home() {
       <Stats />
       <Questions />
       <PressRoom />
+      <Waitlist />
       <LogoCta />
       <Footer />
     </main>
