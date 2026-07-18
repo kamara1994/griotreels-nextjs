@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "griot-reels-release-catalog",
+  "main": "workers/release-catalog.ts",
+  "compatibility_date": "2026-07-18",
+  "r2_buckets": [{ "binding": "RELEASE_CATALOG", "bucket_name": "griot-reels-public-media" }]
+}

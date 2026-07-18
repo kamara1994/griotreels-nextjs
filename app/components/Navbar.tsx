@@ -89,6 +89,21 @@ export default function Navbar() {
         }}
       >
         <a
+          href="/releases"
+          className="nav-link"
+          style={{
+            color: "#94a3b8",
+            fontSize: 10,
+            letterSpacing: 3,
+            fontFamily: "'Courier Prime', monospace",
+            textDecoration: "none",
+            padding: "7px 14px",
+          }}
+        >
+          Releases
+        </a>
+
+        <a
           href="#demo"
           className="nav-link"
           style={{
