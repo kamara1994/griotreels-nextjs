@@ -16,6 +16,6 @@ export default {async fetch(request:Request,env:Env):Promise<Response>{
   let catalogue:unknown;try{catalogue=JSON.parse(body);}catch{return new Response('Invalid catalogue',{status:400});}
   const creatorCatalogue=new URL(request.url).pathname==='/creator-catalog';
   if(creatorCatalogue?!validCreators(catalogue):!validCatalogue(catalogue))return new Response('Invalid catalogue',{status:400});
-  await env.RELEASE_CATALOG.put(creatorCatalogue?'creator-catalog.json':'release-catalog.json',body,{httpMetadata:{contentType:'application/json',cacheControl:'public, max-age=300'}});
+  await env.RELEASE_CATALOG.put(creatorCatalogue?'creator-catalog.json':'release-catalog.json',body,{httpMetadata:{contentType:'application/json',cacheControl:'public, max-age=300, stale-while-revalidate=86400'}});
   return Response.json({status:'catalogue_written'});
 }};

@@ -42,3 +42,18 @@ main { isolation: isolate; }
 .collection:hover > img { transform:scale(1.06); }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; } }
 @media (max-width:600px) { .hero::after,.featured-release::after { inset:10px; }.makers-image { margin-top:30px; } }
+
+/* Visual rounds 2-5: editorial hierarchy, collection depth, portrait treatment, and responsive polish. */
+.releases { background-image:linear-gradient(90deg,transparent 49.95%,rgba(201,154,77,.1) 50%,transparent 50.05%); background-size:100% 100%; }
+.section-heading h2::first-letter,.catalogue-heading h1::first-letter { color:var(--gold); }
+.series-card:nth-child(1) h3 { color:#9c403b; }.series-card:nth-child(2) h3 { color:#805729; }.series-card:nth-child(3) h3 { color:#5f5a83; }
+.series-card { position:relative; }.series-card::after { content:''; position:absolute; width:6px; height:6px; border-radius:50%; background:currentColor; right:25px; top:28px; opacity:.65; }
+.featured-copy h2,.hero h1 { text-wrap:balance; }
+.release-card:nth-child(2n) .release-image { filter:saturate(.75) contrast(1.08); }.release-card:nth-child(3n) .release-image { filter:sepia(.12) contrast(1.08); }
+.release-copy { position:relative; }.release-copy::before { content:''; position:absolute; left:23px; top:0; width:36px; height:2px; background:var(--gold); }
+.creator-grid a > div { position:relative; overflow:hidden; }.creator-grid a > div::after { content:''; position:absolute; inset:0; background:linear-gradient(0deg,rgba(11,10,9,.38),transparent 52%); }.creator-grid img { transition:transform .6s ease,filter .6s ease; }.creator-grid a:hover img { transform:scale(1.05); filter:saturate(.78); }
+.creator-profile > div { box-shadow:20px 20px 0 rgba(201,154,77,.16); }.creator-profile h1 { text-wrap:balance; }
+.journey-steps li { transition:padding .25s ease,background .25s ease; }.journey-steps li:hover { padding-left:14px; background:rgba(255,255,255,.14); }
+.questions details[open] { background:rgba(201,154,77,.08); padding-left:16px; padding-right:16px; }
+.follow-cta { background-position:center 55%; }.follow-cta h2 { text-shadow:0 8px 28px rgba(0,0,0,.6); }
+@media (max-width:900px) { .releases { background-image:none; }.creator-profile > div { box-shadow:12px 12px 0 rgba(201,154,77,.16); } }

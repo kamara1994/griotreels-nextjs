@@ -3,6 +3,9 @@ import { NextResponse } from 'next/server';
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {
+  const origin = request.headers.get('origin');
+  if (origin && !['https://www.griotreels.com', 'https://griotreels.com'].includes(origin)) return NextResponse.json({ error: 'Invalid request origin.' }, { status: 403 });
+  if (Number(request.headers.get('content-length') ?? 0) > 2_000) return NextResponse.json({ error: 'Request too large.' }, { status: 413 });
   const body = await request.json().catch(() => null) as { email?: unknown } | null;
   const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
   if (!emailPattern.test(email)) return NextResponse.json({ error: 'Enter a valid email address.' }, { status: 400 });
