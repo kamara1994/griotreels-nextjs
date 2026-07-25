@@ -23,6 +23,11 @@ export default function Premiere() {
     return () => window.clearInterval(timer);
   }, [date]);
 
-  if (!title || !date || !trailerUrl || !timeLeft) return null;
+  if (!title || !date || !trailerUrl || !timeLeft) {
+    return <section className="premiere premiere-standby" aria-label="Premiere schedule">
+      <div><p className="eyebrow">PREMIERE WINDOW</p><h2>First public releases are being staged.</h2><p>The countdown appears here as soon as the approved premiere date and trailer are connected.</p></div>
+      <a href="#releases">VIEW RELEASE HUB</a>
+    </section>;
+  }
   return <section className="premiere" aria-label="Upcoming premiere"><div><p className="eyebrow">NEXT PREMIERE</p><h2>{title}</h2><p>Set a reminder for the next Griot Reels story.</p></div><div className="countdown" aria-label="Time until premiere"><div><strong>{timeLeft.days}</strong><span>DAYS</span></div><div><strong>{timeLeft.hours}</strong><span>HOURS</span></div><div><strong>{timeLeft.minutes}</strong><span>MINUTES</span></div></div><a href={trailerUrl} target="_blank" rel="noreferrer">WATCH TRAILER ↗</a></section>;
 }
