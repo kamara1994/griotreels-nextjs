@@ -1,40 +1,25 @@
-import Image from "next/image";
-import Link from "next/link";
+import Image from 'next/image';
+import Link from 'next/link';
+import StudioLink from './StudioLink';
 
 const links = [
-  { href: "#demo", label: "Demo" },
-  { href: "#series", label: "Series" },
-  { href: "#flow", label: "API Flow" },
-  { href: "#privacy", label: "Data Use" },
-  { href: "/terms", label: "Terms" },
-  { href: "/privacy", label: "Privacy" },
+  ['Releases', '/releases'],
+  ['Series', '/#series'],
+  ['Makers', '/#makers'],
+  ['Creators', '/creators'],
+  ['Press', '/#press'],
 ];
 
 export default function Navbar() {
-  return (
-    <header className="nav">
-      <div className="nav-inner">
-        <Link className="brand" href="/" aria-label="Griot Reels home">
-          <span className="brand-mark">
-            <Image src="/logo.png" alt="" width={50} height={50} priority />
-          </span>
-          <span>
-            <span className="brand-title">GRIOT REELS</span>
-            <span className="brand-subtitle">Creator studio and posting demo</span>
-          </span>
-        </Link>
-
-        <nav className="nav-links" aria-label="Primary navigation">
-          {links.map((link) => (
-            <Link className="nav-link" href={link.href} key={link.href}>
-              {link.label}
-            </Link>
-          ))}
-          <a className="nav-link nav-follow" href="https://tiktok.com/@GriotReels">
-            Follow
-          </a>
-        </nav>
-      </div>
-    </header>
-  );
+  return <header className="site-header">
+    <Link href="/" className="brand" aria-label="Griot Reels home">
+      <span className="brand-mark"><Image src="/logo.png" alt="" width={42} height={42} priority /></span>
+      <span><strong>GRIOT REELS</strong><em>STORIES THAT STAY</em></span>
+    </Link>
+    <nav className="site-nav" aria-label="Primary navigation">
+      {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+      <a className="watch-link" href="https://tiktok.com/@GriotReels">WATCH ON TIKTOK <span>↗</span></a>
+      <StudioLink />
+    </nav>
+  </header>;
 }

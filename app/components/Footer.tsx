@@ -1,26 +1,22 @@
 import Image from "next/image";
-import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="footer-inner">
-        <Link className="footer-brand" href="/">
-          <Image src="/logo.png" alt="" width={36} height={36} style={{ borderRadius: "50%" }} />
-          <span>GRIOT REELS</span>
-        </Link>
-        <div className="footer-links">
-          <Link className="nav-link" href="/terms">
-            Terms
-          </Link>
-          <Link className="nav-link" href="/privacy">
-            Privacy
-          </Link>
-          <Link className="nav-link" href="/auth/callback">
-            OAuth Callback
-          </Link>
+    <footer className="site-footer">
+      <div className="footer-inner" style={{ display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:20 }}>
+        <div style={{ display:"flex", alignItems:"center", gap:12 }}>
+          <Image src="/logo.png" alt="Griot Reels" width={36} height={36} style={{ borderRadius:"50%", border:"1px solid rgba(212,168,83,0.3)" }} />
+          <span style={{ fontFamily:"'Cinzel', serif", fontSize:14, letterSpacing:5, fontWeight:700, color:"#c99a4d" }}>
+            GRIOT REELS
+          </span>
         </div>
-        <div className="footer-meta">2026 Griot Reels. All rights reserved.</div>
+        <div style={{ display:"flex", gap:28 }}>
+          <a href="/terms" className="nav-link">Terms</a>
+          <a href="/privacy" className="nav-link">Privacy</a>
+        </div>
+        <div className="copyright">
+          2026 GRIOT REELS. ALL RIGHTS RESERVED.
+        </div>
       </div>
     </footer>
   );
