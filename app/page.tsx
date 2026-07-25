@@ -72,16 +72,10 @@ export default function Home() {
   }, []);
 
   return (
-    <div id="page-wrapper">
+    <div className="site-shell" id="page-wrapper">
       <Navbar />
 
-      <main
-        style={{
-          position: "relative",
-          zIndex: 1,
-          overflow: "hidden",
-        }}
-      >
+      <main className="site-main">
         <Hero />
         <Series />
         <ApiFlow />

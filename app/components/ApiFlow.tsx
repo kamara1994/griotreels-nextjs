@@ -1,200 +1,90 @@
+import type { CSSProperties } from "react";
+
+const steps = [
+  {
+    number: "01",
+    title: "Prepare Original Episode",
+    accent: "#2dd4bf",
+    soft: "rgba(45, 212, 191, 0.34)",
+    text: "The studio selects a finished vertical episode created for Griot Reels and verifies ownership before upload.",
+  },
+  {
+    number: "02",
+    title: "Confirm Posting Details",
+    accent: "#a78bfa",
+    soft: "rgba(167, 139, 250, 0.34)",
+    text: "Title, caption, series name, account destination, and draft status are reviewed before the API request is made.",
+  },
+  {
+    number: "03",
+    title: "Authorize Brand Account",
+    accent: "#f36fa8",
+    soft: "rgba(243, 111, 168, 0.34)",
+    text: "TikTok Login Kit is used only to authorize the official @GriotReels account for the posting workflow.",
+  },
+  {
+    number: "04",
+    title: "Upload Draft for Review",
+    accent: "#34d399",
+    soft: "rgba(52, 211, 153, 0.34)",
+    text: "The Content Posting API uploads the video as a TikTok draft, where a human reviews it before publishing.",
+  },
+];
+
+const reviewItems = [
+  ["API product", "TikTok Content Posting API"],
+  ["Scope", "video.upload for draft upload"],
+  ["Account", "Official @GriotReels account only"],
+  ["Publishing", "Human review before public post"],
+];
+
 export default function ApiFlow() {
   return (
-    <section
-      id="flow"
-      style={{
-        padding: "100px 6%",
-        borderTop: "1px solid rgba(212,168,83,0.08)",
-        background: "rgba(212,168,83,0.02)",
-      }}
-    >
-      <div className="fade-up" style={{ textAlign: "center", marginBottom: 70 }}>
-        <div
-          style={{
-            fontSize: 10,
-            letterSpacing: 5,
-            color: "#d4a853",
-            fontFamily: "'Courier Prime', monospace",
-            marginBottom: 16,
-          }}
-        >
-          INTEGRATION
-        </div>
-        <h2
-          style={{
-            fontFamily: "'Cinzel Decorative', serif",
-            fontSize: "clamp(24px,3vw,40px)",
-            color: "#f5e6c8",
-            marginBottom: 20,
-          }}
-        >
-          TikTok Content Posting API Flow
-        </h2>
-        <p
-          style={{
-            color: "#64748b",
-            fontSize: 17,
-            fontStyle: "italic",
-            maxWidth: 600,
-            margin: "0 auto",
-            lineHeight: 1.8,
-          }}
-        >
-          End-to-end integration for submitting original Griot Reels video
-          episodes to TikTok automatically.
-        </p>
-      </div>
-
-      <div
-        className="flow-grid"
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(4,1fr)",
-          gap: 20,
-        }}
-      >
-        <div
-          className="flow-card fade-up"
-          style={{
-            padding: 32,
-            borderRadius: 20,
-            background: "rgba(255,255,255,0.03)",
-            border: "1px solid rgba(0,245,255,0.15)",
-          }}
-        >
-          <div
-            style={{
-              width: 44,
-              height: 44,
-              borderRadius: "50%",
-              background: "rgba(0,245,255,0.1)",
-              border: "1px solid rgba(0,245,255,0.3)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#00f5ff",
-              fontWeight: 800,
-              fontSize: 13,
-              fontFamily: "'Courier Prime', monospace",
-              marginBottom: 24,
-            }}
-          >
-            01
+    <section className="section flow-section" id="flow">
+      <div className="section-inner">
+        <div className="fade-up">
+          <div className="section-kicker">Developer integration</div>
+          <div className="section-heading">
+            <h2 className="section-title">A transparent draft-upload flow for TikTok review.</h2>
+            <p className="section-copy">
+              The integration is intentionally narrow: it exists to move original Griot Reels
+              videos into TikTok drafts for the brand account. It does not scrape audiences,
+              mine comments, collect private data, or publish without review.
+            </p>
           </div>
-          <h3 style={{ color: "#00f5ff", fontFamily: "'Cinzel', serif", fontSize: 15, marginBottom: 14 }}>
-            Prepare Episode
-          </h3>
-          <p style={{ color: "#64748b", lineHeight: 1.8, fontSize: 14 }}>
-            An original Griot Reels vertical video episode is created by our automated content system.
-          </p>
         </div>
 
-        <div
-          className="flow-card fade-up"
-          style={{
-            padding: 32,
-            borderRadius: 20,
-            background: "rgba(255,255,255,0.03)",
-            border: "1px solid rgba(167,139,250,0.15)",
-          }}
-        >
-          <div
-            style={{
-              width: 44,
-              height: 44,
-              borderRadius: "50%",
-              background: "rgba(167,139,250,0.1)",
-              border: "1px solid rgba(167,139,250,0.3)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#a78bfa",
-              fontWeight: 800,
-              fontSize: 13,
-              fontFamily: "'Courier Prime', monospace",
-              marginBottom: 24,
-            }}
-          >
-            02
-          </div>
-          <h3 style={{ color: "#a78bfa", fontFamily: "'Cinzel', serif", fontSize: 15, marginBottom: 14 }}>
-            Add Details
-          </h3>
-          <p style={{ color: "#64748b", lineHeight: 1.8, fontSize: 14 }}>
-            Title, caption, series name, and destination account are confirmed before posting.
-          </p>
-        </div>
+        <div className="flow-layout">
+          <aside className="review-panel fade-up" aria-label="API review summary">
+            <div className="panel-title">Review summary</div>
+            <div className="review-list">
+              {reviewItems.map(([label, value]) => (
+                <div className="review-item" key={label}>
+                  <span>{label}</span>
+                  <strong>{value}</strong>
+                </div>
+              ))}
+            </div>
+          </aside>
 
-        <div
-          className="flow-card fade-up"
-          style={{
-            padding: 32,
-            borderRadius: 20,
-            background: "rgba(255,255,255,0.03)",
-            border: "1px solid rgba(244,114,182,0.15)",
-          }}
-        >
-          <div
-            style={{
-              width: 44,
-              height: 44,
-              borderRadius: "50%",
-              background: "rgba(244,114,182,0.1)",
-              border: "1px solid rgba(244,114,182,0.3)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#f472b6",
-              fontWeight: 800,
-              fontSize: 13,
-              fontFamily: "'Courier Prime', monospace",
-              marginBottom: 24,
-            }}
-          >
-            03
+          <div className="flow-grid">
+            {steps.map((step) => (
+              <article
+                className="flow-card fade-up"
+                key={step.number}
+                style={
+                  {
+                    "--accent": step.accent,
+                    "--accent-soft": step.soft,
+                  } as CSSProperties
+                }
+              >
+                <div className="flow-number">{step.number}</div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </article>
+            ))}
           </div>
-          <h3 style={{ color: "#f472b6", fontFamily: "'Cinzel', serif", fontSize: 15, marginBottom: 14 }}>
-            Upload Draft
-          </h3>
-          <p style={{ color: "#64748b", lineHeight: 1.8, fontSize: 14 }}>
-            The app sends the video to TikTok as a draft using the Content Posting API scope.
-          </p>
-        </div>
-
-        <div
-          className="flow-card fade-up"
-          style={{
-            padding: 32,
-            borderRadius: 20,
-            background: "rgba(255,255,255,0.03)",
-            border: "1px solid rgba(52,211,153,0.15)",
-          }}
-        >
-          <div
-            style={{
-              width: 44,
-              height: 44,
-              borderRadius: "50%",
-              background: "rgba(52,211,153,0.1)",
-              border: "1px solid rgba(52,211,153,0.3)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#34d399",
-              fontWeight: 800,
-              fontSize: 13,
-              fontFamily: "'Courier Prime', monospace",
-              marginBottom: 24,
-            }}
-          >
-            04
-          </div>
-          <h3 style={{ color: "#34d399", fontFamily: "'Cinzel', serif", fontSize: 15, marginBottom: 14 }}>
-            Review and Publish
-          </h3>
-          <p style={{ color: "#64748b", lineHeight: 1.8, fontSize: 14 }}>
-            Video is reviewed and published on the official @GriotReels TikTok account.
-          </p>
         </div>
       </div>
     </section>
