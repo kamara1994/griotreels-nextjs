@@ -39,9 +39,8 @@ export default function ArchitectureViews() {
       <figure id="front-view" className={styles.front}>
         <Image {...views.front} title={undefined} sizes="100vw" preload />
         <figcaption className={styles.viewCaption}>
-          <span>Front view</span>
           <div className={styles.viewControls}>
-            <button type="button" onClick={() => open('front')}>Enlarge front view</button>
+            <button type="button" onClick={() => open('front')} aria-label="Enlarge front view">Enlarge image</button>
           </div>
         </figcaption>
       </figure>
@@ -49,11 +48,10 @@ export default function ArchitectureViews() {
         <Image {...views.rear} title={undefined} sizes="100vw" />
         <figcaption>
           <div>
-            <p className={styles.viewLabel}>Rear view</p>
             <h2>Pool and terraces</h2>
           </div>
           <p>A raised pool and spa, a covered outdoor kitchen, and a sunken fire lounge. The private arrival is tucked along the side.</p>
-          <button className={styles.viewButton} type="button" onClick={() => open('rear')}>Enlarge rear view</button>
+          <button className={styles.viewButton} type="button" onClick={() => open('rear')} aria-label="Enlarge rear view">Enlarge image</button>
         </figcaption>
       </figure>
       <dialog ref={dialog} className={styles.viewDialog} aria-labelledby="architecture-dialog-title" onClose={() => setExpanded(false)}

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Navbar from '../../../components/Navbar';
 import Footer from '../../../components/Footer';
+import { KitchenMenu } from '../../BusinessExperiences';
 import DivisionMenu from '../../DivisionMenu';
 import { divisions } from '../../divisions';
 import styles from '../../group.module.css';
@@ -36,6 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function DivisionTab({ params }: Props) {
   const { division, tab } = await resolveTab(params);
+  const menu = division.slug === 'kitchen' && (tab.slug === 'food' || tab.slug === 'ice-cream') ? tab.slug : undefined;
   return <>
     <Navbar division={division.slug} />
     <main id="main-content" className={styles.microsite} data-division={division.slug}>
@@ -49,15 +51,16 @@ export default async function DivisionTab({ params }: Props) {
           <p>{tab.introduction}</p>
           {'action' in tab && <Link className={styles.action} href={tab.action.href}>{tab.action.label}</Link>}
         </header>
-        <section aria-label={`About ${tab.label}`} className={`${styles.details} ${styles.tabDetails}`}>
+        {!menu && <section aria-label={`About ${tab.label}`} className={`${styles.details} ${styles.tabDetails}`}>
           {tab.details.map(([name, description]) => (
-            <article key={name}>
+            <article key={name} id={name === 'Production & mixing' ? 'production-mixing' : undefined}>
               <h2>{name}</h2>
               <p>{description}</p>
             </article>
           ))}
-        </section>
+        </section>}
       </div>
+      {menu && <KitchenMenu section={menu} />}
     </main>
     <Footer />
   </>;

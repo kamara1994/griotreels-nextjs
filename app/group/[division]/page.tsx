@@ -5,8 +5,9 @@ import { notFound } from 'next/navigation';
 import Navbar from '../../components/Navbar';
 import DivisionMenu from '../DivisionMenu';
 import Footer from '../../components/Footer';
-import { divisionImage, divisions } from '../divisions';
+import { divisions } from '../divisions';
 import styles from '../group.module.css';
+import { CinemaExperience, KitchenMenu, LiveExperience, MusicExperience } from '../BusinessExperiences';
 
 type Props = { params: Promise<{ division: string }> };
 
@@ -39,6 +40,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function DivisionPage({ params }: Props) {
   const entry = await resolveDivision(params);
+  const sections = {
+    cinema: <CinemaExperience />,
+    kitchen: <KitchenMenu />,
+    music: <MusicExperience />,
+    live: <LiveExperience />,
+  };
+  const explore = {
+    cinema: { href: '#showtimes', label: 'Movies & showtimes' },
+    kitchen: { href: '#signature-dishes', label: 'View signature dishes' },
+    music: { href: '#studio-services', label: 'Explore studio services' },
+    live: { href: '#editorial', label: 'Visit the newsroom' },
+  }[entry.slug];
+  const frontImage = entry.slug === 'kitchen'
+    ? { src: '/experience/dish-grill.webp', alt: 'Chargrilled chicken, jollof rice, and fried plantains', width: 960, height: 720 }
+    : entry.slug === 'cinema'
+      ? { src: '/group/cinema.webp', alt: entry.imageAlt, width: 1600, height: 900 }
+      : null;
   return <>
     <Navbar division={entry.slug} />
     <main id="main-content" className={styles.microsite} data-division={entry.slug}>
@@ -52,33 +70,30 @@ export default async function DivisionPage({ params }: Props) {
           <h1>Griot Reels {entry.name}</h1>
           <p>{entry.description}</p>
           <div className={styles.divisionActions}>
-            {entry.action && <Link className={styles.action} href={entry.action.href}>{entry.action.label}</Link>}
-            <Link className={entry.action ? styles.divisionSecondary : styles.action}
+            <a className={styles.action} href={explore.href}>{explore.label}</a>
+            <Link className={styles.divisionSecondary}
               href={`/reserve?experience=${entry.slug === 'kitchen' ? 'private-dining' : entry.slug}`}>
-              Plan a {entry.slug === 'cinema' ? 'screening' : entry.slug === 'music' ? 'studio session' : entry.slug === 'kitchen' ? 'private dinner' : 'broadcast'}
+              {entry.slug === 'cinema' ? 'Plan a screening' : entry.slug === 'music' ? 'Plan a studio session' : entry.slug === 'kitchen' ? 'Plan a private dinner' : 'Plan a broadcast'}
             </Link>
           </div>
         </header>
         <figure className={styles.wing}>
-          <Image src={`/flagship/wing-${entry.slug}.webp`} alt={`Exterior concept of the ${entry.name} wing at Griot Reels Center`}
-            width={1600} height={900} sizes="(max-width: 850px) 94vw, 63vw" preload />
-          <figcaption>{entry.name} wing · Exterior concept</figcaption>
+          {frontImage ? <>
+            <Image {...frontImage} sizes="(max-width: 850px) 94vw, 63vw" preload />
+            <figcaption>{entry.slug === 'kitchen' ? 'Chargrilled chicken & jollof · Menu concept' : 'Cinema auditorium · Venue concept'}</figcaption>
+          </> : <>
+            <Image src={`/flagship/wing-${entry.slug}.webp`} alt={`Exterior concept of the ${entry.name} wing at Griot Reels Center`}
+              width={1600} height={900} sizes="(max-width: 850px) 94vw, 63vw" preload />
+            <figcaption>{entry.name} wing · Exterior concept</figcaption>
+          </>}
         </figure>
       </section>
-      <figure className={`${styles.heroImage} ${styles.interior}`}>
-        <div>
-          <Image src={divisionImage(entry.slug)} alt={entry.imageAlt} fill sizes="(max-width: 850px) 90vw, 72vw" />
-        </div>
-        <figcaption>{entry.name} wing · Interior concept</figcaption>
-      </figure>
-      <section className={`${styles.details} ${styles.divisionDetails}`} aria-label={`${entry.name} overview`}>
-        {entry.features.map(([name, description]) => (
-          <article key={name}>
-            <h2>{name}</h2>
-            <p>{description}</p>
-          </article>
-        ))}
-      </section>
+      {sections[entry.slug]}
+      {frontImage && <figure className={`${styles.wing} ${styles.venueExterior}`}>
+        <Image src={`/flagship/wing-${entry.slug}.webp`} alt={`Exterior concept of the ${entry.name} wing at Griot Reels Center`}
+          width={1600} height={900} sizes="(max-width: 850px) 94vw, 65vw" />
+        <figcaption>{entry.name} wing · Exterior concept</figcaption>
+      </figure>}
     </main>
     <Footer />
   </>;

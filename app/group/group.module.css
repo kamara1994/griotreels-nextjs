@@ -279,3 +279,8 @@
 @media (max-width: 850px) {
   .divisionLanding { grid-template-columns: 1fr; }
 }
+
+.wingIntro .divisionActions .action { margin-top: 0; }
+.microsite[data-division='kitchen'] { --wing-accent: #dbbc8a; }
+.wing.venueExterior { width: min(100% - 8vw, 1050px); margin-top: clamp(26px, 5vw, 70px); }
+.microsite[data-division='kitchen'] .divisionLanding .wing img { aspect-ratio: 16 / 10; object-fit: cover; }

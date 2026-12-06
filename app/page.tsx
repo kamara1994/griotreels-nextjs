@@ -31,7 +31,7 @@ export default function Home() {
           <p>A flagship concept for African and diaspora film, music, dining, and live culture.</p>
         </div>
         <nav className={styles.pageIndex} aria-label="On this page">
-          <a href="#front-view">Front view</a>
+          <a href="#front-view">Architecture</a>
           <a href="#rear-view">Rear terrace</a>
           <a href="#flagship">Venue tour</a>
           <a href="#businesses">Business directory</a>

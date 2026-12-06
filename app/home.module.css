@@ -210,3 +210,5 @@
   .pageIndex { gap: 0 16px; }
   .pageIndex a { min-height: 38px; }
 }
+
+.viewCaption { justify-content: flex-end; }
