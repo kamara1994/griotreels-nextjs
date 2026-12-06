@@ -52,14 +52,14 @@ export default function FlagshipTour() {
     <section id="flagship" className={styles.tour} aria-labelledby="flagship-title">
       <header>
         <h2 id="flagship-title">Inside the flagship</h2>
-        <p>Explore the spaces planned for Griot Reels Center. The renderings show a venue concept.</p>
+        <p>Concept renderings of the spaces planned for Griot Reels Center.</p>
       </header>
       <div className={styles.spaces}>
         {spaces.map((space) => (
           <article key={space.id}>
             <div className={styles.spaceImage}>
               <Image src={`/flagship/${space.id}.webp`} alt={space.alt} fill
-                sizes="(max-width: 650px) 90vw, (max-width: 950px) 45vw, 410px" />
+                sizes="(max-width: 700px) 90vw, (max-width: 950px) 45vw, (max-width: 1500px) 46vw, 640px" />
             </div>
             <div className={styles.spaceCopy}>
               <h3>{space.title}</h3>

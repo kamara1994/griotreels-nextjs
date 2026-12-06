@@ -231,3 +231,27 @@
 .divisionDetails { max-width: 1480px; margin-inline: auto; padding-inline: 5.5%; }
 @media (max-width: 850px) { .divisionIntro { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .microsite { padding-top: 68px; } }
+
+.microsite {
+  background: radial-gradient(ellipse at 75% 35%, color-mix(in srgb, var(--wing-accent) 8%, #0b0a09), #0b0a09 68%);
+}
+
+.micrositeNav {
+  background: #14110f;
+  border-color: color-mix(in srgb, var(--wing-accent) 40%, #14110f);
+}
+
+.micrositeNav .subnav a[aria-current] { color: var(--wing-accent); border-color: var(--wing-accent); }
+.wing { width: min(100% - 7vw, 1440px); margin: 16px auto 0; border: 1px solid color-mix(in srgb, var(--wing-accent) 42%, #14110f); }
+.wing img { max-height: 70svh; object-fit: contain; }
+.wing figcaption { padding: 12px 16px; border-top: 1px solid #493a2d; font-family: system-ui, sans-serif; }
+.divisionIntro h1, .folio h1 { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: -.035em; }
+.divisionIntro .headline { font-weight: 600; }
+.divisionIntro p:not(.label):not(.headline), .divisionDetails p, .folio p:not(.label) {
+  font: 1rem/1.62 system-ui, sans-serif;
+  color: #d0c7bb;
+}
+.divisionDetails article, .folio article { border-color: color-mix(in srgb, var(--wing-accent) 50%, #14110f); }
+.folio { width: min(100% - 11vw, 1170px); margin: auto; padding-top: clamp(44px, 7vw, 94px); }
+.folio .label { color: var(--wing-accent); }
+.folio .action { background: var(--wing-accent); }

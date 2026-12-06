@@ -25,33 +25,43 @@ export default function Home() {
     <Navbar />
     <LegacyCinemaLinks />
     <main id="main-content" className={styles.home}>
-      <header className={styles.front}>
-        <Image src={flagshipImage} width={1774} height={887} sizes="100vw" preload
-          alt="Full front elevation of Griot Reels Center, with the cinema and Sound Hall on the left and Kitchen on the right" />
+      <header className={styles.homeIntro}>
+        <div>
+          <h1>Griot Reels <em>Center</em></h1>
+          <p>A flagship concept for African and diaspora film, music, dining, and live culture.</p>
+        </div>
+        <div className={styles.heroLinks}>
+          <a href="#flagship">Explore the spaces</a>
+          <Link href="/reserve">Reservations</Link>
+        </div>
       </header>
-      <section className={styles.rear} aria-labelledby="rear-title">
-        <figure>
-          <Image src="/flagship/rear-terrace.webp" width={1600} height={900} sizes="100vw"
+      <section className={styles.architecture} aria-label="Flagship architecture">
+        <figure className={styles.front}>
+          <Image src={flagshipImage} width={1774} height={887} sizes="(max-width: 1500px) 96vw, 1440px" preload
+            alt="Full front elevation of Griot Reels Center, with the cinema and Sound Hall on the left and Kitchen on the right" />
+          <figcaption>Front view</figcaption>
+        </figure>
+        <figure className={styles.rear}>
+          <Image src="/flagship/rear-terrace.webp" width={1600} height={900} sizes="(max-width: 800px) 96vw, (max-width: 1500px) 69vw, 1040px"
             alt="Rear of Griot Reels Center with a raised pool and spa on the left, an outdoor kitchen under a pergola on the right, and a sunken fire lounge in front" />
-          <figcaption id="rear-title">Rear view · Pool and terraces</figcaption>
+          <figcaption>
+            <p className={styles.viewLabel}>Rear view</p>
+            <h2>Pool and terraces</h2>
+            <p>A raised pool and spa, a covered outdoor kitchen, and a sunken fire lounge. The private arrival is tucked along the side.</p>
+          </figcaption>
         </figure>
       </section>
-      <section className={styles.homeIntro} aria-labelledby="center-title">
-        <h1 id="center-title">Griot Reels Center</h1>
-        <p>A flagship concept bringing African and diaspora film, music, food, and live culture together.</p>
-        <div className={styles.heroLinks}>
-          <Link href="/reserve">Reservations</Link>
-          <a href="#flagship">Explore the spaces</a>
-        </div>
+      <section id="businesses" className={styles.directory} aria-labelledby="business-title">
+        <h2 id="business-title">Explore Griot Reels</h2>
+        <nav className={styles.businessDirectory} aria-label="Explore the four businesses">
+          {divisions.map(({ slug, name, category }) => (
+            <Link key={slug} href={`/group/${slug}`}>
+              <strong>{name}</strong>
+              <span>{category}</span>
+            </Link>
+          ))}
+        </nav>
       </section>
-      <nav id="businesses" className={styles.businessDirectory} aria-label="Explore the four businesses">
-        {divisions.map(({ slug, name, category }) => (
-          <Link key={slug} href={`/group/${slug}`}>
-            <strong>{name}</strong>
-            <span>{category}</span>
-          </Link>
-        ))}
-      </nav>
       <FlagshipTour />
     </main>
     <Footer />

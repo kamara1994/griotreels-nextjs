@@ -38,22 +38,26 @@ export default async function DivisionTab({ params }: Props) {
   const { division, tab } = await resolveTab(params);
   return <>
     <Navbar division={division.slug} />
-    <main id="main-content" className={styles.shell}>
-      <DivisionMenu division={division.slug} current={tab.slug} />
-      <header className={styles.intro}>
-        <p className={styles.label}>Griot Reels {division.name}</p>
-        <h1>{tab.label}</h1>
-        <p>{tab.introduction}</p>
-        {'action' in tab && <Link className={styles.action} href={tab.action.href}>{tab.action.label}</Link>}
-      </header>
-      <section aria-label={`About ${tab.label}`} className={`${styles.details} ${styles.tabDetails}`}>
-        {tab.details.map(([name, description]) => (
-          <article key={name}>
-            <h2>{name}</h2>
-            <p>{description}</p>
-          </article>
-        ))}
-      </section>
+    <main id="main-content" className={styles.microsite} data-division={division.slug}>
+      <div className={styles.micrositeNav}>
+        <p>Griot Reels {division.name}</p>
+        <DivisionMenu division={division.slug} current={tab.slug} />
+      </div>
+      <div className={styles.folio}>
+        <header className={styles.intro}>
+          <h1>{tab.label}</h1>
+          <p>{tab.introduction}</p>
+          {'action' in tab && <Link className={styles.action} href={tab.action.href}>{tab.action.label}</Link>}
+        </header>
+        <section aria-label={`About ${tab.label}`} className={`${styles.details} ${styles.tabDetails}`}>
+          {tab.details.map(([name, description]) => (
+            <article key={name}>
+              <h2>{name}</h2>
+              <p>{description}</p>
+            </article>
+          ))}
+        </section>
+      </div>
     </main>
     <Footer />
   </>;
