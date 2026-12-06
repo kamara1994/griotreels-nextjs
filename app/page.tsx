@@ -31,9 +31,9 @@ export default function Home() {
       </header>
       <section className={styles.rear} aria-labelledby="rear-title">
         <figure>
-          <Image src="/flagship/rear.webp" width={1600} height={900} sizes="100vw"
-            alt="Rear of Griot Reels Center with a covered VVIP driveway and private concierge entrance" />
-          <figcaption id="rear-title">Rear view · Private arrival</figcaption>
+          <Image src="/flagship/rear-terrace.webp" width={1600} height={900} sizes="100vw"
+            alt="Rear of Griot Reels Center with a raised pool and spa on the left, an outdoor kitchen under a pergola on the right, and a sunken fire lounge in front" />
+          <figcaption id="rear-title">Rear view · Pool and terraces</figcaption>
         </figure>
       </section>
       <section className={styles.homeIntro} aria-labelledby="center-title">
