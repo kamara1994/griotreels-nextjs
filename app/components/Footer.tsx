@@ -12,7 +12,7 @@ export default function Footer() {
           </span>
         </div>
         <div style={{ display:"flex", gap:28 }}>
-          <Link href="/group" className="nav-link">Explore Griot</Link>
+          <Link href="/" className="nav-link">Explore Griot</Link>
           <a href="/terms" className="nav-link">Terms</a>
           <a href="/privacy" className="nav-link">Privacy</a>
         </div>

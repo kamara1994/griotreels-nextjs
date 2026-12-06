@@ -58,14 +58,23 @@ main { isolation: isolate; }
 .follow-cta { background-position:center 55%; }.follow-cta h2 { text-shadow:0 8px 28px rgba(0,0,0,.6); }
 @media (max-width:900px) { .releases { background-image:none; }.creator-profile > div { box-shadow:12px 12px 0 rgba(201,154,77,.16); } }
 
-/* Keep the business directory accessible in the compact navigation. */
-@media (max-width: 900px) {
-  .site-nav > a.group-link:not(.watch-link) { display: inline-block; }
+.site-nav.division-switcher > a:not(.studio-link) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .95rem;
+  letter-spacing: 0;
+  border-bottom: 2px solid transparent;
 }
+
+.division-switcher > a[aria-current] {
+  color: #e1b773;
+  border-bottom-color: #e1b773 !important;
+}
+
 @media (max-width: 600px) {
-  .site-nav > a.group-link { letter-spacing: .35px; font-size: 11px; white-space: nowrap; }
-  .site-header .brand { gap: 7px; }
-  .site-header .brand strong { letter-spacing: 1.1px; white-space: nowrap; }
-  .site-nav { gap: 8px; }
-  .site-nav .watch-link { letter-spacing: .55px; white-space: nowrap; }
+  .site-nav.division-switcher { gap: clamp(8px, 3vw, 20px); }
+  .site-nav.division-switcher > a:not(.studio-link) { font-size: .875rem; }
+  .site-header:has(.division-switcher) .brand strong,
+  .site-header:has(.division-switcher) .brand em { display: none; }
 }

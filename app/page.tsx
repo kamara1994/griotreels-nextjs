@@ -1,43 +1,46 @@
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import LegacyCinemaLinks from './components/LegacyCinemaLinks';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Series from './components/Series';
-import ApiFlow from './components/ApiFlow';
-import Privacy from './components/Privacy';
-import Stats from './components/Stats';
-import LogoCta from './components/LogoCta';
 import Footer from './components/Footer';
-import HomeEffects from './components/HomeEffects';
-import LatestReleases from './components/LatestReleases';
-import FeaturedRelease from './components/FeaturedRelease';
-import MakersCircle from './components/MakersCircle';
-import PressRoom from './components/PressRoom';
-import Questions from './components/Questions';
-import Premiere from './components/Premiere';
-import WatchCollections from './components/WatchCollections';
-import Waitlist from './components/Waitlist';
-import { getPublicReleases } from './lib/releases';
+import { divisionImage, divisions } from './group/divisions';
+import styles from './group/group.module.css';
 
-export default async function Home() {
-  const releases = await getPublicReleases();
-  return <div id="page-wrapper">
-    <HomeEffects />
+const description = 'Explore Griot Reels Cinema, Music, Kitchen, and Live.';
+
+export const metadata: Metadata = {
+  title: 'Explore Griot Reels | Cinema, Music, Kitchen & Live',
+  description,
+  alternates: { canonical: '/' },
+};
+
+export default function Home() {
+  return <>
     <Navbar />
-    <main id="main-content">
-      <Hero />
-      <Premiere />
-      <FeaturedRelease release={releases[0]} />
-      <LatestReleases releases={releases} />
-      <WatchCollections releases={releases} />
-      <Series />
-      <MakersCircle />
-      <ApiFlow />
-      <Privacy />
-      <Stats />
-      <Questions />
-      <PressRoom />
-      <Waitlist />
-      <LogoCta />
-      <Footer />
+    <LegacyCinemaLinks />
+    <main id="main-content" className={styles.shell}>
+      <header className={styles.intro}>
+        <h1>Griot Reels</h1>
+        <p>{description}</p>
+      </header>
+      <div className={styles.grid}>
+        {divisions.map((division, index) => (
+          <Link key={division.slug} href={`/group/${division.slug}`} className={styles.card}>
+            <div className={styles.cardImage}>
+              <Image src={divisionImage(division.slug)} alt="" fill
+                sizes="(max-width: 700px) 90vw, (max-width: 1400px) 45vw, 640px"
+                preload={index === 0} />
+            </div>
+            <div className={styles.cardCopy}>
+              <p className={styles.label}>{division.category}</p>
+              <h2>{division.name}</h2>
+              <p>{division.description}</p>
+            </div>
+          </Link>
+        ))}
+      </div>
     </main>
-  </div>;
+    <Footer />
+  </>;
 }

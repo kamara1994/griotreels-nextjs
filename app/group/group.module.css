@@ -184,3 +184,28 @@
   .grid, .details { grid-template-columns: 1fr; }
   .subnav { margin-bottom: 18px; }
 }
+
+.contextMenu {
+  max-width: 1480px;
+  margin-inline: auto;
+  padding: 96px 5.5% 0;
+}
+
+.contextMenu .subnav {
+  margin-bottom: 0;
+}
+
+.contextMenu + main,
+.contextMenu + main > :global(.catalogue-shell) {
+  padding-top: 44px;
+}
+
+.tabDetails {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 900px;
+}
+
+@media (max-width: 700px) {
+  .contextMenu { padding-top: 82px; }
+  .tabDetails { grid-template-columns: 1fr; }
+}

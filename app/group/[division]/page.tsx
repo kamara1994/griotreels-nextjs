@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Navbar from '../../components/Navbar';
+import DivisionMenu from '../DivisionMenu';
 import Footer from '../../components/Footer';
 import { divisionImage, divisions } from '../divisions';
 import styles from '../group.module.css';
@@ -39,16 +40,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function DivisionPage({ params }: Props) {
   const entry = await resolveDivision(params);
   return <>
-    <Navbar />
+    <Navbar division={entry.slug} />
     <main id="main-content" className={styles.shell}>
-      <nav className={styles.subnav} aria-label="Griot Reels businesses">
-        <Link href="/group">All businesses</Link>
-        {divisions.map(({ slug, name }) => (
-          <Link key={slug} href={`/group/${slug}`} aria-current={slug === entry.slug ? 'page' : undefined}>
-            {name}
-          </Link>
-        ))}
-      </nav>
+      <DivisionMenu division={entry.slug} current="overview" />
       <header className={styles.hero}>
         <div className={styles.heroCopy}>
           <p className={styles.label}>{entry.category}</p>
