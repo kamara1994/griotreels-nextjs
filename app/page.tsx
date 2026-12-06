@@ -37,12 +37,12 @@ export default function Home() {
       </header>
       <section className={styles.architecture} aria-label="Flagship architecture">
         <figure className={styles.front}>
-          <Image src={flagshipImage} width={1774} height={887} sizes="(max-width: 1500px) 96vw, 1440px" preload
+          <Image src={flagshipImage} width={1774} height={887} sizes="100vw" preload
             alt="Full front elevation of Griot Reels Center, with the cinema and Sound Hall on the left and Kitchen on the right" />
           <figcaption>Front view</figcaption>
         </figure>
         <figure className={styles.rear}>
-          <Image src="/flagship/rear-terrace.webp" width={1600} height={900} sizes="(max-width: 800px) 96vw, (max-width: 1500px) 69vw, 1040px"
+          <Image src="/flagship/rear-terrace.webp" width={1600} height={900} sizes="100vw"
             alt="Rear of Griot Reels Center with a raised pool and spa on the left, an outdoor kitchen under a pergola on the right, and a sunken fire lounge in front" />
           <figcaption>
             <p className={styles.viewLabel}>Rear view</p>

@@ -1,6 +1,6 @@
 .home { padding-top: 78px; }
 
-.homeIntro, .architecture, .directory, .tour, .reservation {
+.directory, .tour, .reservation {
   width: min(100% - 7vw, 1440px);
   margin-inline: auto;
 }
@@ -10,7 +10,9 @@
   justify-content: space-between;
   align-items: end;
   gap: 24px;
-  padding: clamp(26px, 4vw, 64px) 0 24px;
+  padding: clamp(14px, 1.65vw, 28px) 3.5%;
+  background: #eaddcb;
+  color: #201710;
 }
 
 .homeIntro h1, .rear h2, .directory h2, .tour h2, .reservation h1 {
@@ -21,7 +23,7 @@
 }
 
 .homeIntro h1 em {
-  color: #dfba87;
+  color: #744a2c;
   font-weight: 400;
 }
 
@@ -31,6 +33,9 @@
   max-width: 620px;
   margin: 12px 0 0;
 }
+
+.homeIntro h1 { font-size: clamp(2rem, 3.05vw, 3.65rem); }
+.homeIntro p { margin-top: 6px; color: #513f34; }
 
 .heroLinks {
   display: flex;
@@ -47,6 +52,8 @@
   text-decoration: none;
 }
 
+.heroLinks a { color: #38271d; border-color: #8b6c50; }
+
 .heroLinks a:last-child, .bookingForm button {
   border-color: #dfba87;
   background: #dfba87;
@@ -60,12 +67,6 @@
 
 .front {
   background: #12100e;
-  border: 1px solid #69523a;
-}
-
-.front img {
-  max-height: min(72svh, 740px);
-  object-fit: contain;
 }
 
 .front figcaption, .viewLabel {
@@ -75,22 +76,25 @@
 }
 
 .front figcaption {
-  padding: 11px 16px;
+  padding: 9px 3.5%;
   border-top: 1px solid #493a2d;
 }
 
 .rear {
-  display: grid;
-  grid-template-columns: minmax(0, 2.5fr) minmax(240px, 1fr);
-  align-items: center;
-  background: #1b1612;
-  border: 1px solid #493a2d;
+  background: #201811;
+  border-top: 1px solid #7f634b;
 }
 
-.architecture > .rear { margin-top: 16px; }
+.rear figcaption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: baseline;
+  gap: 12px 24px;
+  padding: 18px 3.5%;
+}
+.rear figcaption > p:last-child { margin: 0; }
 
-.rear figcaption { padding: clamp(20px, 3vw, 52px); }
-.rear h2 { font-size: clamp(1.9rem, 3.3vw, 3.9rem); margin-top: 8px; }
+.rear h2 { font-size: clamp(1.9rem, 3.3vw, 3.9rem); margin-top: 0; }
 .directory { padding-block: clamp(48px, 7vw, 93px); }
 .directory h2, .tour h2 { font-size: clamp(2.15rem, 4.5vw, 4.4rem); margin-bottom: 20px; }
 .businessDirectory { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid #66513c; }
@@ -132,12 +136,12 @@
 
 @media (max-width: 800px) {
   .homeIntro { align-items: start; flex-direction: column; gap: 14px; }
-  .rear, .reserveLayout { grid-template-columns: 1fr; }
+  .rear figcaption, .reserveLayout { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 600px) {
   .home { padding-top: 68px; }
-  .homeIntro, .architecture, .directory, .tour, .reservation { width: calc(100% - 32px); }
+  .directory, .tour, .reservation { width: calc(100% - 32px); }
   .businessDirectory { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .businessDirectory a:nth-child(odd) { border-inline-start: 0; }
   .businessDirectory a:nth-child(n+3) { border-top: 1px solid #584332; }
