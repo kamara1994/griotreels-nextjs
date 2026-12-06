@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { divisions, type DivisionSlug } from '../group/divisions';
 import StudioLink from './StudioLink';
+import SiteDirectory from './SiteDirectory';
 
 export default function Navbar({ division }: { division?: DivisionSlug }) {
   return (
@@ -16,7 +17,10 @@ export default function Navbar({ division }: { division?: DivisionSlug }) {
         ))}
         <StudioLink />
       </nav>
-      <Link href="/reserve" className="header-reserve">Reserve</Link>
+      <div className="header-actions">
+        <SiteDirectory />
+        <Link href="/reserve" className="header-reserve">Reserve</Link>
+      </div>
     </header>
   );
 }

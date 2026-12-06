@@ -13,7 +13,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const release = await getPublicRelease((await params).slug);
   if (!release) return { title: 'Story not found | Griot Reels' };
-  return { title: `${release.title} | Griot Reels`, description: release.synopsis, openGraph: { images: [release.thumbnailUrl] } };
+  return { title: `${release.title} | Griot Reels`, description: release.synopsis, alternates: { canonical: `/releases/${encodeURIComponent(release.slug)}` }, openGraph: { images: [release.thumbnailUrl] } };
 }
 
 export default async function ReleasePage({ params }: Props) {

@@ -14,6 +14,7 @@ export default function Footer() {
           {divisions.map(({ slug, name }) => (
             <Link key={slug} href={`/group/${slug}`}>{name}</Link>
           ))}
+          <Link href="/#flagship">Venue tour</Link>
           <Link href="/reserve">Reserve</Link>
         </nav>
       </div>

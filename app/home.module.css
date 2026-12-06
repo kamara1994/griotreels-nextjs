@@ -82,12 +82,7 @@
 .rear h2 { font-size: clamp(1.9rem, 3.3vw, 3.9rem); margin-top: 0; }
 .directory { padding-block: clamp(48px, 7vw, 93px); }
 .directory h2, .tour h2 { font-size: clamp(2.15rem, 4.5vw, 4.4rem); margin-bottom: 20px; }
-.businessDirectory { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid #66513c; }
-.businessDirectory a { display: block; min-height: 102px; padding: clamp(14px, 2.2vw, 29px); border-inline-start: 1px solid #584332; text-decoration: none; transition: background .2s ease; }
-.businessDirectory a:first-child { border-inline-start: 0; }
-.businessDirectory a:hover { background: #252018; }
-.businessDirectory strong { display: block; font: 600 clamp(1.55rem, 2.4vw, 2.5rem)/1 'Cormorant Garamond', Georgia, serif; }
-.businessDirectory span { display: block; margin-top: 7px; color: #ddc7ac; font: .875rem/1.4 system-ui, sans-serif; }
+.businessDirectory { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
 
 .tour { padding: 40px 0 clamp(55px, 7vw, 100px); border-top: 1px solid #65503a; }
 .tour header { margin-bottom: 26px; }
@@ -128,8 +123,6 @@
   .home { padding-top: 68px; }
   .directory, .tour, .reservation { width: calc(100% - 32px); }
   .businessDirectory { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .businessDirectory a:nth-child(odd) { border-inline-start: 0; }
-  .businessDirectory a:nth-child(n+3) { border-top: 1px solid #584332; }
   .spaces { grid-template-columns: 1fr; }
   .spaces article:nth-child(n) { grid-column: 1; display: flex; }
 }
@@ -200,7 +193,6 @@
 
 .pageIndex a:hover { color: #805735; }
 .directory { border-top: 1px solid #66513c; padding-top: 34px; }
-.businessDirectory p { margin: 12px 0 0; color: #cec2b2; font: .95rem/1.55 system-ui, sans-serif; }
 .reserveHeading { margin-bottom: clamp(24px, 4vw, 46px); }
 .reserveLayout .reserveImage { margin: 0; }
 .reserveImage > div { position: relative; aspect-ratio: 16 / 9; background: #14110d; }
@@ -212,3 +204,28 @@
 }
 
 .viewCaption { justify-content: flex-end; }
+
+.highlight { background: #17120e; border: 1px solid #66503c; }
+.highlight img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.highlight:first-child img { object-position: center 42%; }
+.highlight > div { display: grid; align-content: start; gap: 9px; padding: clamp(12px, 2vw, 22px); }
+.highlight h3 { margin: 0; font: 600 clamp(1.6rem, 3vw, 2.6rem)/1 'Cormorant Garamond', Georgia, serif; }
+.highlight h3 a { text-decoration: none; }
+.highlight p { margin: 0; color: #dfd1bf; font: .95rem/1.48 system-ui, sans-serif; }
+.highlightLink { width: fit-content; color: #edc396; font: 500 .875rem/1.35 system-ui, sans-serif; text-underline-offset: 4px; }
+.highlight a:hover { color: #ffdfbc; }
+.plannerCallout {
+  padding: clamp(20px, 4vw, 44px) clamp(16px, 3.5vw, 52px);
+  background: #eaddcb;
+  color: #24190e;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+}
+.plannerCallout h2 { margin: 0; font: 600 clamp(1.9rem, 4vw, 3.4rem)/1 'Cormorant Garamond', Georgia, serif; }
+.plannerCallout p { margin: 8px 0 0; font: 1rem/1.5 system-ui, sans-serif; }
+.plannerCallout a { padding: 12px 16px; background: #302116; color: #fff4e4; font: 600 .95rem/1.35 system-ui, sans-serif; text-decoration: none; }
+.plannerCallout a:hover { background: #5b402c; }
+@media (min-width: 601px) and (max-width: 850px) { .businessDirectory { grid-template-columns: repeat(2,minmax(0,1fr)); } }

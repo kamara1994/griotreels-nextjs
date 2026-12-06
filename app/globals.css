@@ -101,3 +101,11 @@ main { isolation: isolate; }
 .center-footer nav a:hover { color: #edc58d; text-decoration: underline; }
 .center-footer-legal { margin-top: 24px; padding-top: 16px; border-top: 1px solid #48382a; color: #c9baab; }
 .center-footer-legal small { font-family: system-ui, sans-serif; }
+
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.header-actions .header-reserve { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 700px) {
+  .site-header:has(.header-actions) .division-switcher { display: none; }
+  .site-header:has(.header-actions) .brand strong { display: block; }
+  .header-actions .header-reserve { padding-inline: 12px; }
+}
