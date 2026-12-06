@@ -209,3 +209,25 @@
   .contextMenu { padding-top: 82px; }
   .tabDetails { grid-template-columns: 1fr; }
 }
+
+.microsite { --wing-accent: #e7bc86; padding: 78px 0 72px; }
+.microsite[data-division='cinema'] { --wing-accent: #efaaa4; }
+.microsite[data-division='music'] { --wing-accent: #e8b879; }
+.microsite[data-division='kitchen'] { --wing-accent: #bcd2a5; }
+.microsite[data-division='live'] { --wing-accent: #b1cfec; }
+.micrositeNav { padding: 15px 5.5%; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 18px; border-bottom: 1px solid #4a3b2a; }
+.micrositeNav > p { color: var(--wing-accent); font: 600 1.1rem 'Cinzel', serif; margin: 0; }
+.micrositeNav .subnav { margin: 0; border-bottom: none; }
+.wing { margin: 0; background: #100e0c; }
+.wing img { display: block; width: 100%; height: auto; }
+.wing figcaption { padding: 12px 5.5%; color: var(--wing-accent); font: .875rem/1.35 'Courier Prime', monospace; }
+.divisionIntro { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: center; gap: clamp(26px,6vw,80px); max-width: 1480px; margin: auto; padding: 48px 5.5% 0; }
+.divisionIntro h1 { margin: 0; font: 600 clamp(2.1rem,4.7vw,4.5rem)/1.08 'Cinzel', serif; }
+.divisionIntro .label, .divisionIntro .headline { color: var(--wing-accent); }
+.divisionIntro p:not(.label) { font: 1.3rem/1.45 'Cormorant Garamond', serif; }
+.divisionActions { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.divisionActions .action { background: var(--wing-accent); }
+.divisionSecondary { font: 1rem 'Courier Prime', monospace; color: var(--wing-accent); text-underline-offset: 4px; }
+.divisionDetails { max-width: 1480px; margin-inline: auto; padding-inline: 5.5%; }
+@media (max-width: 850px) { .divisionIntro { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .microsite { padding-top: 68px; } }

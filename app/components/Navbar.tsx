@@ -16,6 +16,7 @@ export default function Navbar({ division }: { division?: DivisionSlug }) {
         ))}
         <StudioLink />
       </nav>
+      <Link href="/reserve" className="header-reserve">Reserve</Link>
     </header>
   );
 }

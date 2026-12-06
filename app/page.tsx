@@ -5,8 +5,7 @@ import FlagshipTour from './components/FlagshipTour';
 import LegacyCinemaLinks from './components/LegacyCinemaLinks';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import { divisionImage, divisions } from './group/divisions';
-import cards from './group/group.module.css';
+import { divisions } from './group/divisions';
 import styles from './home.module.css';
 
 const title = 'Griot Reels Center | Cinema, Music, Kitchen & Live';
@@ -26,38 +25,33 @@ export default function Home() {
     <Navbar />
     <LegacyCinemaLinks />
     <main id="main-content" className={styles.home}>
-      <header className={styles.hero}>
-        <div className={styles.heroImage}>
-          <Image src={flagshipImage} fill sizes="100vw" preload
-            alt="Architectural concept for Griot Reels Center with terraced charcoal stone, a glass entrance, and a landscaped plaza" />
-        </div>
-        <div className={styles.heroCopy}>
-          <h1>Griot Reels <span>Center</span></h1>
-          <p>A flagship concept bringing African and diaspora film, music, food, and live culture together.</p>
-          <div className={styles.heroLinks}>
-            <a href="#flagship">Explore the center</a>
-            <a href="#businesses">Browse the businesses</a>
-          </div>
-        </div>
+      <header className={styles.front}>
+        <Image src={flagshipImage} width={1774} height={887} sizes="100vw" preload
+          alt="Full front elevation of Griot Reels Center, with the cinema and Sound Hall on the left and Kitchen on the right" />
       </header>
-      <section id="businesses" className={styles.businesses} aria-labelledby="business-title">
-        <h2 id="business-title">Griot Reels businesses</h2>
-        <div className={cards.grid}>
-          {divisions.map((division) => (
-            <Link key={division.slug} href={`/group/${division.slug}`} className={cards.card}>
-              <div className={cards.cardImage}>
-                <Image src={divisionImage(division.slug)} alt="" fill
-                  sizes="(max-width: 700px) 90vw, (max-width: 1400px) 45vw, 640px" />
-              </div>
-              <div className={cards.cardCopy}>
-                <p className={cards.label}>{division.category}</p>
-                <h3 className={styles.cardTitle}>{division.name}</h3>
-                <p>{division.description}</p>
-              </div>
-            </Link>
-          ))}
+      <section className={styles.rear} aria-labelledby="rear-title">
+        <figure>
+          <Image src="/flagship/rear.webp" width={1600} height={900} sizes="100vw"
+            alt="Rear of Griot Reels Center with a covered VVIP driveway and private concierge entrance" />
+          <figcaption id="rear-title">Rear view · Private arrival</figcaption>
+        </figure>
+      </section>
+      <section className={styles.homeIntro} aria-labelledby="center-title">
+        <h1 id="center-title">Griot Reels Center</h1>
+        <p>A flagship concept bringing African and diaspora film, music, food, and live culture together.</p>
+        <div className={styles.heroLinks}>
+          <Link href="/reserve">Reservations</Link>
+          <a href="#flagship">Explore the spaces</a>
         </div>
       </section>
+      <nav id="businesses" className={styles.businessDirectory} aria-label="Explore the four businesses">
+        {divisions.map(({ slug, name, category }) => (
+          <Link key={slug} href={`/group/${slug}`}>
+            <strong>{name}</strong>
+            <span>{category}</span>
+          </Link>
+        ))}
+      </nav>
       <FlagshipTour />
     </main>
     <Footer />

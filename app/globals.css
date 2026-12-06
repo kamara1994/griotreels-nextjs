@@ -78,3 +78,11 @@ main { isolation: isolate; }
   .site-header:has(.division-switcher) .brand strong,
   .site-header:has(.division-switcher) .brand em { display: none; }
 }
+
+.header-reserve { padding: 9px 14px; border: 1px solid #9d794c; color: #edc58d; font: 1rem 'Courier Prime', monospace; text-decoration: none; }
+.header-reserve:hover { background: #2a2117; }
+@media (max-width: 600px) {
+  .site-nav.division-switcher { gap: clamp(6px, 2.1vw, 14px); }
+  .site-nav.division-switcher > a:not(.studio-link), .header-reserve { font-size: .85rem; }
+  .header-reserve { padding-inline: 6px; }
+}
