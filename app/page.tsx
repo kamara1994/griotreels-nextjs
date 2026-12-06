@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
+import ArchitectureViews from './components/ArchitectureViews';
 import FlagshipTour from './components/FlagshipTour';
 import LegacyCinemaLinks from './components/LegacyCinemaLinks';
 import Navbar from './components/Navbar';
@@ -35,22 +35,7 @@ export default function Home() {
           <Link href="/reserve">Reservations</Link>
         </div>
       </header>
-      <section className={styles.architecture} aria-label="Flagship architecture">
-        <figure className={styles.front}>
-          <Image src={flagshipImage} width={1774} height={887} sizes="100vw" preload
-            alt="Full front elevation of Griot Reels Center, with the cinema and Sound Hall on the left and Kitchen on the right" />
-          <figcaption>Front view</figcaption>
-        </figure>
-        <figure className={styles.rear}>
-          <Image src="/flagship/rear-terrace.webp" width={1600} height={900} sizes="100vw"
-            alt="Rear of Griot Reels Center with a raised pool and spa on the left, an outdoor kitchen under a pergola on the right, and a sunken fire lounge in front" />
-          <figcaption>
-            <p className={styles.viewLabel}>Rear view</p>
-            <h2>Pool and terraces</h2>
-            <p>A raised pool and spa, a covered outdoor kitchen, and a sunken fire lounge. The private arrival is tucked along the side.</p>
-          </figcaption>
-        </figure>
-      </section>
+      <ArchitectureViews />
       <section id="businesses" className={styles.directory} aria-labelledby="business-title">
         <h2 id="business-title">Explore Griot Reels</h2>
         <nav className={styles.businessDirectory} aria-label="Explore the four businesses">

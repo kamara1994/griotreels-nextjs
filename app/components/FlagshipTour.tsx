@@ -1,10 +1,17 @@
+'use client';
+
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from '../home.module.css';
 
+const filters = ['All spaces', 'Dining', 'Film & music', 'Private events'] as const;
+type Filter = (typeof filters)[number];
+
 const spaces = [
   {
     id: 'arrival',
+    categories: ['Dining', 'Film & music'],
     experience: 'cinema',
     title: 'Kitchen & cinema entrance',
     alt: 'Open restaurant atrium with an ice cream counter, a staircase, and cinema tickets at the far end',
@@ -12,6 +19,7 @@ const spaces = [
   },
   {
     id: 'private-dining',
+    categories: ['Dining', 'Private events'],
     experience: 'private-dining',
     title: 'Private date rooms',
     alt: 'An intimate table for two behind a patterned sliding door',
@@ -19,6 +27,7 @@ const spaces = [
   },
   {
     id: 'sound-hall',
+    categories: ['Film & music', 'Private events'],
     experience: 'sound-hall',
     title: 'Sound Hall',
     alt: 'A live band onstage in a concert hall with a standing audience and balcony seating',
@@ -26,6 +35,7 @@ const spaces = [
   },
   {
     id: 'conference',
+    categories: ['Private events'],
     experience: 'conference',
     title: 'Conference Hall',
     alt: 'A speaker addressing a seated audience in a conference hall overlooking the coast',
@@ -33,6 +43,7 @@ const spaces = [
   },
   {
     id: 'presidential',
+    categories: ['Private events'],
     experience: 'presidential',
     title: 'Presidential Suite',
     alt: 'An executive meeting table and a private reception lounge with a coastal view',
@@ -40,6 +51,7 @@ const spaces = [
   },
   {
     id: 'vvip',
+    categories: ['Dining', 'Private events'],
     experience: 'vvip',
     title: 'Top-floor VVIP lounge',
     alt: 'A concierge at a covered rear arrival and a private skyline lounge upstairs',
@@ -48,14 +60,25 @@ const spaces = [
 ] as const;
 
 export default function FlagshipTour() {
+  const [selected, setSelected] = useState<Filter>('All spaces');
+  const visible = selected === 'All spaces' ? spaces : spaces.filter(({ categories }) =>
+    categories.some((category) => category === selected));
+
   return (
     <section id="flagship" className={styles.tour} aria-labelledby="flagship-title">
       <header>
         <h2 id="flagship-title">Inside the flagship</h2>
         <p>Concept renderings of the spaces planned for Griot Reels Center.</p>
       </header>
-      <div className={styles.spaces}>
-        {spaces.map((space) => (
+      <div className={styles.filterBar} role="group" aria-label="Filter venues">
+        {filters.map((filter) => (
+          <button key={filter} type="button" aria-pressed={selected === filter}
+            aria-controls="flagship-spaces" onClick={() => setSelected(filter)}>{filter}</button>
+        ))}
+      </div>
+      <p className={styles.srOnly} role="status">{visible.length} spaces shown</p>
+      <div id="flagship-spaces" className={`${styles.spaces} ${selected === 'All spaces' ? '' : styles.filteredSpaces}`}>
+        {visible.map((space) => (
           <article key={space.id}>
             <div className={styles.spaceImage}>
               <Image src={`/flagship/${space.id}.webp`} alt={space.alt} fill
