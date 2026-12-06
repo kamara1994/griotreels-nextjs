@@ -57,3 +57,15 @@ main { isolation: isolate; }
 .questions details[open] { background:rgba(201,154,77,.08); padding-left:16px; padding-right:16px; }
 .follow-cta { background-position:center 55%; }.follow-cta h2 { text-shadow:0 8px 28px rgba(0,0,0,.6); }
 @media (max-width:900px) { .releases { background-image:none; }.creator-profile > div { box-shadow:12px 12px 0 rgba(201,154,77,.16); } }
+
+/* Keep the business directory accessible in the compact navigation. */
+@media (max-width: 900px) {
+  .site-nav > a.group-link:not(.watch-link) { display: inline-block; }
+}
+@media (max-width: 600px) {
+  .site-nav > a.group-link { letter-spacing: .35px; font-size: 11px; white-space: nowrap; }
+  .site-header .brand { gap: 7px; }
+  .site-header .brand strong { letter-spacing: 1.1px; white-space: nowrap; }
+  .site-nav { gap: 8px; }
+  .site-nav .watch-link { letter-spacing: .55px; white-space: nowrap; }
+}

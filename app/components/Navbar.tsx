@@ -18,6 +18,7 @@ export default function Navbar() {
     </Link>
     <nav className="site-nav" aria-label="Primary navigation">
       {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+      <Link href="/group" className="group-link">Explore Griot</Link>
       <a className="watch-link" href="https://tiktok.com/@GriotReels">WATCH ON TIKTOK <span>↗</span></a>
       <StudioLink />
     </nav>

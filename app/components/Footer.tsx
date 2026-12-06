@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Footer() {
   return (
@@ -11,6 +12,7 @@ export default function Footer() {
           </span>
         </div>
         <div style={{ display:"flex", gap:28 }}>
+          <Link href="/group" className="nav-link">Explore Griot</Link>
           <a href="/terms" className="nav-link">Terms</a>
           <a href="/privacy" className="nav-link">Privacy</a>
         </div>
