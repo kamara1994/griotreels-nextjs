@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'media.griotreels.com', pathname: '/**' },
     ],
   },
+  async redirects() {
+    return [{ source: '/group', destination: '/', permanent: true }];
+  },
   async headers() {
     return [{ source: '/:path*', headers: [
       { key: 'X-Content-Type-Options', value: 'nosniff' },

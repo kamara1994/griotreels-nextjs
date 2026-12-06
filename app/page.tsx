@@ -7,12 +7,15 @@ import Footer from './components/Footer';
 import { divisionImage, divisions } from './group/divisions';
 import styles from './group/group.module.css';
 
+const title = 'Griot Reels | Cinema, Music, Kitchen & Live';
 const description = 'Explore Griot Reels Cinema, Music, Kitchen, and Live.';
 
 export const metadata: Metadata = {
-  title: 'Explore Griot Reels | Cinema, Music, Kitchen & Live',
+  title,
   description,
   alternates: { canonical: '/' },
+  openGraph: { type: 'website', title, description, url: '/', images: ['/og.png'] },
+  twitter: { card: 'summary_large_image', title, description, images: ['/og.png'] },
 };
 
 export default function Home() {
