@@ -30,24 +30,27 @@ export default function Home() {
           <h1>Griot Reels <em>Center</em></h1>
           <p>A flagship concept for African and diaspora film, music, dining, and live culture.</p>
         </div>
-        <div className={styles.heroLinks}>
-          <a href="#flagship">Explore the spaces</a>
-          <Link href="/reserve">Reservations</Link>
-        </div>
+        <nav className={styles.pageIndex} aria-label="On this page">
+          <a href="#front-view">Front view</a>
+          <a href="#rear-view">Rear terrace</a>
+          <a href="#flagship">Venue tour</a>
+          <a href="#businesses">Business directory</a>
+        </nav>
       </header>
       <ArchitectureViews />
+      <FlagshipTour />
       <section id="businesses" className={styles.directory} aria-labelledby="business-title">
-        <h2 id="business-title">Explore Griot Reels</h2>
+        <h2 id="business-title">Business directory</h2>
         <nav className={styles.businessDirectory} aria-label="Explore the four businesses">
-          {divisions.map(({ slug, name, category }) => (
+          {divisions.map(({ slug, name, category, description }) => (
             <Link key={slug} href={`/group/${slug}`}>
               <strong>{name}</strong>
               <span>{category}</span>
+              <p>{description}</p>
             </Link>
           ))}
         </nav>
       </section>
-      <FlagshipTour />
     </main>
     <Footer />
   </>;

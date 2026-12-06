@@ -26,26 +26,27 @@ type View = keyof typeof views;
 export default function ArchitectureViews() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [current, setCurrent] = useState<View>('front');
+  const [expanded, setExpanded] = useState(false);
 
   function open(view: View) {
     setCurrent(view);
+    setExpanded(true);
     dialog.current?.showModal();
   }
 
   return (
     <section className={styles.architecture} aria-label="Flagship architecture">
       <figure id="front-view" className={styles.front}>
-        <Image {...views.front} sizes="100vw" preload />
+        <Image {...views.front} title={undefined} sizes="100vw" preload />
         <figcaption className={styles.viewCaption}>
           <span>Front view</span>
           <div className={styles.viewControls}>
-            <a href="#rear-view">Rear terrace</a>
             <button type="button" onClick={() => open('front')}>Enlarge front view</button>
           </div>
         </figcaption>
       </figure>
       <figure id="rear-view" className={styles.rear}>
-        <Image {...views.rear} sizes="100vw" />
+        <Image {...views.rear} title={undefined} sizes="100vw" />
         <figcaption>
           <div>
             <p className={styles.viewLabel}>Rear view</p>
@@ -55,7 +56,7 @@ export default function ArchitectureViews() {
           <button className={styles.viewButton} type="button" onClick={() => open('rear')}>Enlarge rear view</button>
         </figcaption>
       </figure>
-      <dialog ref={dialog} className={styles.viewDialog} aria-labelledby="architecture-dialog-title"
+      <dialog ref={dialog} className={styles.viewDialog} aria-labelledby="architecture-dialog-title" onClose={() => setExpanded(false)}
         onKeyDown={(event) => {
           if (event.key === 'ArrowLeft') setCurrent('front');
           if (event.key === 'ArrowRight') setCurrent('rear');
@@ -68,7 +69,7 @@ export default function ArchitectureViews() {
             <button type="button" onClick={() => dialog.current?.close()}>Close</button>
           </div>
         </div>
-        <Image {...views[current]} sizes="100vw" />
+        {expanded && <Image {...views[current]} title={undefined} sizes="100vw" />}
       </dialog>
     </section>
   );

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ReservationForm from './ReservationForm';
@@ -17,24 +16,19 @@ export default async function ReservePage({ searchParams }: {
 }) {
   const { experience } = await searchParams;
   const acceptingRequests = Boolean(reservationProvider());
+  const initialExperience = isExperience(experience) ? experience : undefined;
 
   return <>
     <Navbar />
     <main id="main-content" className={styles.reservation}>
-      <div className={styles.reserveLayout}>
-        <header>
-          <h1>Reservations</h1>
-          <p>{acceptingRequests
-            ? 'Tell us what you’d like to plan. The team will contact you about availability.'
-            : 'Griot Reels Center is a venue concept. Prepare and download your booking brief with a preferred date, party size, and space.'}</p>
-          <figure className={styles.reserveImage}>
-            <Image src="/flagship/private-dining.webp" width={960} height={540}
-              sizes="(max-width: 800px) 90vw, 43vw" alt="Private dining room concept at Griot Reels Center" />
-          </figure>
-        </header>
-        <ReservationForm experience={isExperience(experience) ? experience : undefined}
-          acceptingRequests={acceptingRequests} />
-      </div>
+      <header className={styles.reserveHeading}>
+        <h1>{acceptingRequests ? 'Reservations' : 'Plan a booking'}</h1>
+        <p>{acceptingRequests
+          ? 'Send your preferred date and party size. The team will contact you about availability.'
+          : 'Bookings for the proposed venue are currently closed. Use this planner to download a brief for your preferred space and date.'}</p>
+      </header>
+      <ReservationForm key={initialExperience ?? 'unselected'} experience={initialExperience}
+        acceptingRequests={acceptingRequests} />
     </main>
     <Footer />
   </>;

@@ -46,30 +46,31 @@ export default async function DivisionPage({ params }: Props) {
         <p>Griot Reels {entry.name}</p>
         <DivisionMenu division={entry.slug} current="overview" />
       </div>
-      <figure className={styles.wing}>
-        <Image src={`/flagship/wing-${entry.slug}.webp`} alt={`Exterior concept of the ${entry.name} wing at Griot Reels Center`}
-          width={1400} height={788} sizes="100vw" preload />
-        <figcaption>Griot Reels Center · {entry.name} wing concept</figcaption>
-      </figure>
-      <section className={styles.divisionIntro}>
-        <div>
+      <section className={styles.divisionLanding} aria-label={`About Griot Reels ${entry.name}`}>
+        <header className={styles.wingIntro}>
           <p className={styles.label}>{entry.category}</p>
           <h1>Griot Reels {entry.name}</h1>
-          <p className={styles.headline}>{entry.headline}</p>
           <p>{entry.description}</p>
           <div className={styles.divisionActions}>
-            <Link className={styles.action} href={`/reserve?experience=${entry.slug === 'kitchen' ? 'private-dining' : entry.slug}`}>Plan a booking</Link>
-            {entry.action && <Link className={styles.divisionSecondary} href={entry.action.href}>{entry.action.label}</Link>}
+            {entry.action && <Link className={styles.action} href={entry.action.href}>{entry.action.label}</Link>}
+            <Link className={entry.action ? styles.divisionSecondary : styles.action}
+              href={`/reserve?experience=${entry.slug === 'kitchen' ? 'private-dining' : entry.slug}`}>
+              Plan a {entry.slug === 'cinema' ? 'screening' : entry.slug === 'music' ? 'studio session' : entry.slug === 'kitchen' ? 'private dinner' : 'broadcast'}
+            </Link>
           </div>
-        </div>
-        <figure className={styles.heroImage}>
-          <div>
-            <Image src={divisionImage(entry.slug)} alt={entry.imageAlt} fill
-              sizes="(max-width: 850px) 90vw, 45vw" />
-          </div>
-          <figcaption>Interior concept</figcaption>
+        </header>
+        <figure className={styles.wing}>
+          <Image src={`/flagship/wing-${entry.slug}.webp`} alt={`Exterior concept of the ${entry.name} wing at Griot Reels Center`}
+            width={1600} height={900} sizes="(max-width: 850px) 94vw, 63vw" preload />
+          <figcaption>{entry.name} wing · Exterior concept</figcaption>
         </figure>
       </section>
+      <figure className={`${styles.heroImage} ${styles.interior}`}>
+        <div>
+          <Image src={divisionImage(entry.slug)} alt={entry.imageAlt} fill sizes="(max-width: 850px) 90vw, 72vw" />
+        </div>
+        <figcaption>{entry.name} wing · Interior concept</figcaption>
+      </figure>
       <section className={`${styles.details} ${styles.divisionDetails}`} aria-label={`${entry.name} overview`}>
         {entry.features.map(([name, description]) => (
           <article key={name}>
