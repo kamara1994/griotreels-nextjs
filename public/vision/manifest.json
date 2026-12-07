@@ -1,0 +1,192 @@
+{
+  "music": [
+    {
+      "src": "/vision/music-arrival.webp",
+      "title": "The music headquarters",
+      "caption": "A dedicated arrival for artists and production clients.",
+      "width": 1333,
+      "height": 1000
+    },
+    {
+      "src": "/vision/music-recording.webp",
+      "title": "Live recording room",
+      "caption": "A proposed space for vocals, instruments and original sessions.",
+      "width": 1333,
+      "height": 1000
+    },
+    {
+      "src": "/vision/music-control.webp",
+      "title": "Production & mixing",
+      "caption": "An acoustically planned control room for arranging, mixing and production.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/vision/music-signing.webp",
+      "title": "Artist signing suite",
+      "caption": "Private conversations, contract meetings and artist development.",
+      "width": 1333,
+      "height": 1000
+    },
+    {
+      "src": "/vision/music-lounge.webp",
+      "title": "Artist hospitality",
+      "caption": "A quiet place for collaborators to prepare and connect.",
+      "width": 1333,
+      "height": 1000
+    },
+    {
+      "src": "/vision/music-listening.webp",
+      "title": "Private listening room",
+      "caption": "A proposed setting for album previews and playback sessions.",
+      "width": 1333,
+      "height": 1000
+    },
+    {
+      "src": "/vision/music-dressing.webp",
+      "title": "Artist dressing suite",
+      "caption": "A backstage preparation and styling space.",
+      "width": 1333,
+      "height": 1000
+    },
+    {
+      "src": "/vision/music-interview.webp",
+      "title": "Artist interview studio",
+      "caption": "A dedicated set for conversations and promotional content.",
+      "width": 1333,
+      "height": 1000
+    },
+    {
+      "src": "/vision/music-concert.webp",
+      "title": "Live performance arena",
+      "caption": "A proposed performance destination with premium viewing areas.",
+      "width": 1333,
+      "height": 1000
+    },
+    {
+      "src": "/vision/music-terrace.webp",
+      "title": "Networking terrace",
+      "caption": "An outdoor hospitality concept for creators and partners.",
+      "width": 1333,
+      "height": 1000
+    }
+  ],
+  "kitchen": [
+    {
+      "src": "/vision/kitchen-arrival.webp",
+      "title": "Restaurant arrival",
+      "caption": "A welcoming entrance with landscaped terraces.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/vision/kitchen-dining.webp",
+      "title": "Signature dining room",
+      "caption": "Sierra Leonean-led hospitality in a contemporary dining setting.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/vision/kitchen-open-kitchen.webp",
+      "title": "Open kitchen dining",
+      "caption": "A view of the culinary team and the dining experience.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/vision/kitchen-chef.webp",
+      "title": "Professional kitchen",
+      "caption": "A proposed preparation and service environment for the culinary team.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/vision/kitchen-dessert.webp",
+      "title": "Dessert caf\u00e9",
+      "caption": "An intimate caf\u00e9 concept with a dedicated dessert counter.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/vision/kitchen-private.webp",
+      "title": "Private dining suite",
+      "caption": "A room for celebrations, business dinners and group occasions.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/vision/kitchen-occasion.webp",
+      "title": "Celebration dining",
+      "caption": "A hosted private dining experience for special occasions.",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "live": [
+    {
+      "src": "/vision/live-arrival.webp",
+      "title": "Media headquarters",
+      "caption": "A proposed home for entertainment journalism and digital media.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/vision/live-reception.webp",
+      "title": "Guest reception",
+      "caption": "A welcoming arrival for interview guests and collaborators.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/vision/live-news.webp",
+      "title": "Broadcast studio",
+      "caption": "A professional set for culture and entertainment coverage.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/vision/live-interview.webp",
+      "title": "Interview studio",
+      "caption": "A dedicated set for conversations with creators.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/vision/live-podcast.webp",
+      "title": "Podcast suite",
+      "caption": "A multi-guest audio and video recording space.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/vision/live-control.webp",
+      "title": "Broadcast control room",
+      "caption": "A production environment for switching, monitoring and recording.",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "cinema": [
+    {
+      "src": "/vision/cinema-arrival.webp",
+      "title": "Cinema arrival",
+      "caption": "A proposed premiere-ready cinema exterior.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/vision/cinema-lobby.webp",
+      "title": "Grand cinema lobby",
+      "caption": "A welcoming entrance to screenings and original films.",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "/group/cinema.webp",
+      "title": "Main auditorium",
+      "caption": "Existing architectural concept for the proposed big-screen experience.",
+      "width": 1600,
+      "height": 900
+    }
+  ]
+}
