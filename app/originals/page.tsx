@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Watchlist from './Watchlist';
+import Watchlist from './WatchlistPanel';
 import PremiumPage from '../components/PremiumPage';
 import { originals } from '../lib/experiences';
 import styles from '../premium.module.css';
