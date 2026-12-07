@@ -6,6 +6,7 @@ import LegacyCinemaLinks from './components/LegacyCinemaLinks';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import { divisions } from './group/divisions';
+import { visionCover } from './group/vision-assets';
 import styles from './center.module.css';
 
 const title = 'Griot Reels Center | Cinema, Music, Kitchen & Live';
@@ -25,11 +26,12 @@ export default function Home() {
         <div className={styles.sectionTitle}><h2 id="wings-title">Explore the wings</h2><Link href="/visit">Tour by floor ↗</Link></div>
         <div className={styles.wingGrid}>
           {divisions.map(({slug, name, category}) => <Link key={slug} href={`/group/${slug}`} className={styles.wing}>
-            <Image src={`/flagship/wing-${slug}.webp`} alt={`The entrance to the ${name} wing`} width={1600} height={900} sizes="(max-width: 700px) 46vw, 23vw" />
+            <Image src={visionCover(slug)} alt={`The entrance to the ${name} wing`} width={1600} height={900} sizes="(max-width: 700px) 46vw, 23vw" />
             <span className={styles.wingName}>{name}<span aria-hidden="true">↗</span></span>
             <small>{category}</small>
           </Link>)}
         </div>
+        <p style={{ marginTop: '1.5rem' }}><Link href="/vision">Explore the complete architectural vision ↗</Link></p>
       </section>
       <section id="flagship" className={styles.privateVisit}>
         <Image src="/flagship/vvip.webp" alt="A host at the covered arrival and the private lounge above the center" width={1600} height={900} sizes="(max-width: 700px) 100vw, 54vw" />

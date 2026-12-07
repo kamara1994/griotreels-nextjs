@@ -8,6 +8,8 @@ import Footer from '../../components/Footer';
 import { divisions } from '../divisions';
 import styles from '../group.module.css';
 import WingOpening from '../WingOpening';
+import VisionGallery from '../VisionGallery';
+import { visionImages, visionCover } from '../vision-assets';
 import { CinemaExperience, KitchenMenu, LiveExperience, MusicExperience } from '../BusinessExperiences';
 
 type Props = { params: Promise<{ division: string }> };
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const entry = await resolveDivision(params);
   const title = `Griot Reels ${entry.name}`;
   const url = `/group/${entry.slug}`;
-  const images = [{ url: `/flagship/wing-${entry.slug}.webp`, alt: `Griot Reels ${entry.name} exterior concept` }];
+  const images = [{ url: visionCover(entry.slug), alt: `Griot Reels ${entry.name} exterior concept` }];
   return {
     title,
     description: entry.description,
@@ -55,9 +57,10 @@ export default async function DivisionPage({ params }: Props) {
         <DivisionMenu division={entry.slug} current="overview" />
       </div>
       <WingOpening division={entry.slug} />
+      <VisionGallery name={entry.name} items={visionImages(entry.slug)} />
       {sections[entry.slug]}
       <section className={styles.wingVisit} aria-label={`Visit the ${entry.name} wing`}>
-        <Image src={`/flagship/wing-${entry.slug}.webp`} alt={`Architectural concept of the ${entry.name} entrance`}
+        <Image src={visionCover(entry.slug)} alt={`Architectural concept of the ${entry.name} entrance`}
           width={1600} height={900} sizes="(max-width: 700px) 100vw, 55vw" />
         <div><h2>The {entry.name} wing</h2><p>{entry.description}</p><Link href="/visit">Tour the Center ↗</Link></div>
       </section>
