@@ -11,7 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     `/group/${slug}`,
     ...tabs.map((tab) => 'href' in tab ? tab.href : `/group/${slug}/${tab.slug}`),
   ]);
-  const pages = [...new Set(['', '/privacy', '/terms', '/visit', '/whats-on', '/plan', '/press', '/originals', ...originals.map(({ slug }) => `/originals/${slug}`), ...groupPaths])].map((path) => ({ url: `${baseUrl}${path}`, lastModified: new Date(), changeFrequency: path === '' ? 'weekly' as const : 'monthly' as const, priority: path === '' ? 1 : 0.7 }));
+  const pages = [...new Set(['', '/privacy', '/terms', '/visit', '/whats-on', '/plan', '/press', '/group/live/stories/kitchen-door', '/originals', ...originals.map(({ slug }) => `/originals/${slug}`), ...groupPaths])].map((path) => ({ url: `${baseUrl}${path}`, lastModified: new Date(), changeFrequency: path === '' ? 'weekly' as const : 'monthly' as const, priority: path === '' ? 1 : 0.7 }));
   return [
     ...pages,
     ...creators.map((creator) => ({ url: `${baseUrl}/creators/${encodeURIComponent(creator.slug)}`, changeFrequency: 'monthly' as const, priority: 0.6 })),

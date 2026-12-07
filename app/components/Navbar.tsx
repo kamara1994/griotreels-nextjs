@@ -19,8 +19,12 @@ export default function Navbar({ division }: { division?: DivisionSlug }) {
       </nav>
       <div className="header-actions">
         <SiteDirectory />
-        <Link href="/reserve" className="header-reserve">Reserve</Link>
+        <Link href="/reserve" className="header-reserve">Plan a visit</Link>
       </div>
+      {division && <a className="wing-mobile-action" href={{
+        cinema: '/group/cinema#original-lineup', music: '/group/music#listening-room',
+        kitchen: '/group/kitchen#signature-dishes', live: '/group/live/stories/kitchen-door',
+      }[division]}>{ {cinema:'Browse films', music:'Listen to the study', kitchen:'Explore the menu', live:'Read the lead story'}[division] } ↗</a>}
     </header>
   );
 }

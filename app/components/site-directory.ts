@@ -19,11 +19,13 @@ export const quickDestinations: Destination[] = [
   ...divisions.map(({ name, slug }) => ({ title: name, href: `/group/${slug}`, group: 'Businesses' })),
   { title: 'What’s on', href: '/whats-on', group: 'Programming', keywords: 'events calendar Griot Nights Griot Sessions programming' },
   { title: 'Venue tour', href: '/visit', group: 'Griot Reels Center', keywords: 'building venue event rooms terraces spaces' },
-  { title: 'Plan a booking', href: '/reserve', group: 'Reservations', keywords: 'reserve booking dates party guest' },
+  { title: 'Plan a visit', href: '/reserve', group: 'Reservations', keywords: 'reserve booking dates party guest' },
 ];
 
 export const directory: Destination[] = [
   ...quickDestinations,
+  { title: 'Why the cinema starts at the kitchen door', href: '/group/live/stories/kitchen-door', group: 'Griot Reels Live', keywords: 'design essay culture story newsroom' },
+  { title: 'Terrace Study', href: '/group/music#listening-room', group: 'Griot Reels Music', keywords: 'play listen instrumental score' },
   { title: 'Press & partnerships', href: '/press', group: 'Griot Reels Center', keywords: 'brand assets images media sponsor' },
   { title: 'Event & partnership planner', href: '/plan', group: 'Planning',
     keywords: 'sponsor partner franchise artist multiple rooms host venue catering' },

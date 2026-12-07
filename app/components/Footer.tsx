@@ -17,7 +17,7 @@ export default function Footer() {
           <Link href="/visit">Venue tour</Link>
           <Link href="/whats-on">What’s on</Link>
           <Link href="/press">Press & partnerships</Link>
-          <Link href="/reserve">Reserve</Link>
+          <Link href="/reserve">Plan a visit</Link>
         </nav>
       </div>
       <div className="footer-inner center-footer-legal">

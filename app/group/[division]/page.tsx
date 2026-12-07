@@ -7,6 +7,7 @@ import DivisionMenu from '../DivisionMenu';
 import Footer from '../../components/Footer';
 import { divisions } from '../divisions';
 import styles from '../group.module.css';
+import WingOpening from '../WingOpening';
 import { CinemaExperience, KitchenMenu, LiveExperience, MusicExperience } from '../BusinessExperiences';
 
 type Props = { params: Promise<{ division: string }> };
@@ -46,17 +47,6 @@ export default async function DivisionPage({ params }: Props) {
     music: <MusicExperience />,
     live: <LiveExperience />,
   };
-  const explore = {
-    cinema: { href: '#showtimes', label: 'Movies & showtimes' },
-    kitchen: { href: '#signature-dishes', label: 'View signature dishes' },
-    music: { href: '#studio-services', label: 'Explore studio services' },
-    live: { href: '#editorial', label: 'Visit the newsroom' },
-  }[entry.slug];
-  const frontImage = entry.slug === 'kitchen'
-    ? { src: '/experience/dish-grill.webp', alt: 'Chargrilled chicken, jollof rice, and fried plantains', width: 960, height: 720 }
-    : entry.slug === 'cinema'
-      ? { src: '/group/cinema.webp', alt: entry.imageAlt, width: 1600, height: 900 }
-      : null;
   return <>
     <Navbar division={entry.slug} />
     <main id="main-content" className={styles.microsite} data-division={entry.slug}>
@@ -64,36 +54,13 @@ export default async function DivisionPage({ params }: Props) {
         <p>Griot Reels {entry.name}</p>
         <DivisionMenu division={entry.slug} current="overview" />
       </div>
-      <section className={styles.divisionLanding} aria-label={`About Griot Reels ${entry.name}`}>
-        <header className={styles.wingIntro}>
-          <p className={styles.label}>{entry.category}</p>
-          <h1>Griot Reels {entry.name}</h1>
-          <p>{entry.description}</p>
-          <div className={styles.divisionActions}>
-            <a className={styles.action} href={explore.href}>{explore.label}</a>
-            <Link className={styles.divisionSecondary}
-              href={`/reserve?experience=${entry.slug === 'kitchen' ? 'private-dining' : entry.slug}`}>
-              {entry.slug === 'cinema' ? 'Plan a screening' : entry.slug === 'music' ? 'Plan a studio session' : entry.slug === 'kitchen' ? 'Plan a private dinner' : 'Plan a broadcast'}
-            </Link>
-          </div>
-        </header>
-        <figure className={styles.wing}>
-          {frontImage ? <>
-            <Image {...frontImage} sizes="(max-width: 850px) 94vw, 63vw" preload />
-            <figcaption>{entry.slug === 'kitchen' ? 'Chargrilled chicken & jollof · Menu concept' : 'Cinema auditorium · Venue concept'}</figcaption>
-          </> : <>
-            <Image src={`/flagship/wing-${entry.slug}.webp`} alt={`Exterior concept of the ${entry.name} wing at Griot Reels Center`}
-              width={1600} height={900} sizes="(max-width: 850px) 94vw, 63vw" preload />
-            <figcaption>{entry.name} wing · Exterior concept</figcaption>
-          </>}
-        </figure>
-      </section>
+      <WingOpening division={entry.slug} />
       {sections[entry.slug]}
-      {frontImage && <figure className={`${styles.wing} ${styles.venueExterior}`}>
-        <Image src={`/flagship/wing-${entry.slug}.webp`} alt={`Exterior concept of the ${entry.name} wing at Griot Reels Center`}
-          width={1600} height={900} sizes="(max-width: 850px) 94vw, 65vw" />
-        <figcaption>{entry.name} wing · Exterior concept</figcaption>
-      </figure>}
+      <section className={styles.wingVisit} aria-label={`Visit the ${entry.name} wing`}>
+        <Image src={`/flagship/wing-${entry.slug}.webp`} alt={`Architectural concept of the ${entry.name} entrance`}
+          width={1600} height={900} sizes="(max-width: 700px) 100vw, 55vw" />
+        <div><h2>The {entry.name} wing</h2><p>{entry.description}</p><Link href="/visit">Tour the Center ↗</Link></div>
+      </section>
     </main>
     <Footer />
   </>;

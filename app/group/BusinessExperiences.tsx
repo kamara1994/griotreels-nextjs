@@ -13,17 +13,6 @@ const food = [
 export async function CinemaExperience() {
   const releases = await getPublicReleases();
   return <div className={styles.cinema}>
-    <section className={styles.section} id="showtimes" aria-labelledby="showtimes-title">
-      <header className={styles.sectionHeader}>
-        <div><h2 id="showtimes-title">Movies & showtimes</h2><p>Public releases, original series, and private screenings.</p></div>
-        <a className={styles.secondary} href="#original-lineup">Original lineup</a>
-      </header>
-      <div className={styles.notice}>
-        <strong>Theater schedule</strong>
-        <p>Showtimes and ticket sales will open when the venue schedules public screenings.</p>
-        <Link href="/group/cinema/screenings">Screening information</Link>
-      </div>
-    </section>
     <section className={styles.section} id="original-lineup" aria-labelledby="lineup-title">
       <header className={styles.sectionHeader}>
         <div>
@@ -45,6 +34,17 @@ export async function CinemaExperience() {
           <div><h3>{series.title}</h3><p>{series.themes}</p><span>Explore the series</span></div>
         </Link>)}
       </div>}
+    </section>
+    <section className={styles.section} id="showtimes" aria-labelledby="showtimes-title">
+      <header className={styles.sectionHeader}>
+        <div><h2 id="showtimes-title">Movies & showtimes</h2><p>Public releases, original series, and private screenings.</p></div>
+        <a className={styles.secondary} href="#original-lineup">Original lineup</a>
+      </header>
+      <div className={styles.notice}>
+        <strong>Theater schedule</strong>
+        <p>Showtimes and ticket sales will open when the venue schedules public screenings.</p>
+        <Link href="/group/cinema/screenings">Screening information</Link>
+      </div>
     </section>
     <section className={`${styles.section} ${styles.callout}`}>
       <div><h2>Private screenings</h2><p>Plan a premiere, a group screening, or a filmmaker conversation.</p></div>
@@ -73,9 +73,10 @@ export function KitchenMenu({ section = 'all' }: { section?: 'all' | 'food' | 'i
         {section === 'all' && <Link href="/group/kitchen/ice-cream" className={styles.secondary}>Explore ice cream</Link>}
       </div>
     </section>}
-    {section === 'all' && <section className={`${styles.section} ${styles.callout}`}>
-      <div><h2>Dinner for two</h2><p>Explore the private dining concept for dates and celebrations.</p></div>
-      <Link className={styles.primary} href="/reserve?experience=private-dining">Plan a private dinner</Link>
+    {section === 'all' && <section className={`${styles.section} ${styles.split}`}>
+      <Image src="/flagship/private-dining.webp" alt="A table for two behind a private sliding door" width={1600} height={900} sizes="(max-width: 750px) 90vw, 46vw" />
+      <div><h2>Dinner for two</h2><p>A quiet table behind a patterned sliding door, with dinner and dessert before the film.</p>
+      <Link className={styles.primary} href="/reserve?experience=private-dining">Plan a private dinner</Link></div>
     </section>}
   </div>;
 }
