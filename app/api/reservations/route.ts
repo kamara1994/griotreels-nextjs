@@ -12,8 +12,6 @@ export async function POST(request: Request) {
     return fail('Invalid request origin.', 403);
   }
 
-  const provider = reservationProvider();
-  if (!provider) return fail('Reservation requests are not open yet.', 503);
   if (!request.headers.get('content-type')?.startsWith('application/json')) {
     return fail('Unsupported request format.', 415);
   }
@@ -39,6 +37,8 @@ export async function POST(request: Request) {
     || typeof notes !== 'string' || notes.length > 1000) {
     return fail('Check the date, party size, and contact details.', 400);
   }
+  const provider = reservationProvider(experience);
+  if (!provider) return fail('Interest registration for this experience is closed.', 503);
   try {
     const response = await fetch(provider, {
       method: 'POST',

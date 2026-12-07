@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import PremiumPage from '../components/PremiumPage';
+import FlagshipTour from '../components/FlagshipTour';
 import FloorTour from './FloorTour';
 import styles from '../premium.module.css';
 
@@ -23,5 +24,6 @@ export default function Visit() {
       </details>
     </section>
     <FloorTour />
+    <FlagshipTour />
   </PremiumPage>;
 }

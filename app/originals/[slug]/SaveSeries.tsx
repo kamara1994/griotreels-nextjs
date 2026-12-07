@@ -1,22 +1,29 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore, useState } from 'react';
 import styles from '../../premium.module.css';
 
 import { readWatchlist, watchlistKey } from '../watchlist';
 
-export default function SaveSeries({ slug }: { slug: string }) {
-  const [saved, setSaved] = useState(false);
-  const [message, setMessage] = useState('');
+function subscribe(notify: () => void) {
+  window.addEventListener('storage', notify);
+  window.addEventListener(watchlistKey, notify);
+  return () => {
+    window.removeEventListener('storage', notify);
+    window.removeEventListener(watchlistKey, notify);
+  };
+}
 
-  useEffect(() => { setSaved(readWatchlist().includes(slug)); }, [slug]);
+export default function SaveSeries({ slug }: { slug: string }) {
+  const saved = useSyncExternalStore(subscribe, () => readWatchlist().includes(slug), () => false);
+  const [message, setMessage] = useState('');
 
   function toggle() {
     try {
       const list = readWatchlist();
       const next = list.includes(slug) ? list.filter((item) => item !== slug) : [...list, slug];
       localStorage.setItem(watchlistKey, JSON.stringify(next));
-      setSaved(next.includes(slug));
+      window.dispatchEvent(new Event(watchlistKey));
       setMessage(next.includes(slug) ? 'Saved on this device.' : 'Removed from this device.');
     } catch {
       setMessage('This browser could not save the series.');

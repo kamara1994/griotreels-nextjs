@@ -34,3 +34,5 @@
   .desktop { display: none; }
   .mobile { display: inline; }
 }
+.trigger { border:0; color:#394b40; font-weight:500; }
+.trigger:hover { color:#273a31; background:#e7e1d3; }

@@ -46,3 +46,6 @@ a.card:hover { border-color: var(--business-accent); }
   .cinema .grid:has(.poster) { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 72%; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
   .poster { scroll-snap-align: start; }
 }
+.cinema,.kitchen,.music,.live { margin-top:0; }
+.kitchen .card { border-width:0 0 1px; }
+.kitchen .card > div { padding-inline:0; }

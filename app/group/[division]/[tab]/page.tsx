@@ -51,6 +51,7 @@ export default async function DivisionTab({ params }: Props) {
           <p>{tab.introduction}</p>
           {'action' in tab && <Link className={styles.action} href={tab.action.href}>{tab.action.label}</Link>}
         </header>
+        {division.slug === 'live' && tab.slug === 'news' && <Link className={styles.action} href="/group/live/stories/kitchen-door">Read our design essay ↗</Link>}
         {!menu && <section aria-label={`About ${tab.label}`} className={`${styles.details} ${styles.tabDetails}`}>
           {tab.details.map(([name, description]) => (
             <article key={name} id={name === 'Production & mixing' ? 'production-mixing' : undefined}>
