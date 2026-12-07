@@ -293,3 +293,7 @@
 .wingVisit a { color:inherit; text-underline-offset:5px; }
 .microsite { padding-bottom:0; }
 @media(max-width:700px){.wingVisit{grid-template-columns:1fr}.micrositeNav{padding:7px 4%}.micrositeNav > p{display:none}}
+@media(max-width:700px){
+  .micrositeNav .subnav{width:100%;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:16px;align-items:center}
+  .micrositeNav .subnav a{flex:none;white-space:nowrap}
+}

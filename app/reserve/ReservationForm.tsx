@@ -27,7 +27,8 @@ export default function ReservationForm({ experience, openExperiences }: { exper
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
     const value = (key: string) => String(data.get(key) || '');
     if (!isExperience(selected)) return;
     const itinerary = dinner ? [
@@ -45,6 +46,15 @@ export default function ReservationForm({ experience, openExperiences }: { exper
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       setMessage('Your itinerary is ready to keep.'); return;
     }
+    for (const fieldName of ['name', 'email']) {
+      const field = form.elements.namedItem(fieldName) as HTMLInputElement;
+      if (!field.value.trim()) {
+        field.setCustomValidity('Enter your ' + fieldName + ' to register interest.');
+        field.reportValidity();
+        field.setCustomValidity('');
+        return;
+      }
+    }
     setMessage(''); setSending(true);
     try {
       const response = await fetch('/api/reservations', { method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -59,7 +69,7 @@ export default function ReservationForm({ experience, openExperiences }: { exper
 
   return <div className={styles.reserveLayout}>
     <form className={styles.bookingForm} onSubmit={submit} onChange={() => { setSubmitted(false); setMessage(''); }}>
-      <label>Experience<select name="experience" value={selected} required onChange={event => {
+      <label>Experience<select aria-label="Experience" name="experience" value={selected} required onChange={event => {
         if (isExperience(event.target.value)) setSelected(event.target.value);
       }}><option value="" disabled>Choose your experience</option>
         {Object.entries(reservationOptions).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
@@ -71,8 +81,8 @@ export default function ReservationForm({ experience, openExperiences }: { exper
         <label>Series after dinner<select name="film">{originals.map(x => <option key={x.slug}>{x.title}</option>)}</select></label></div>
         <p className={styles.formNote}>These are menu and screening preferences for your plan. Public showtimes have yet to be announced.</p></>}
       <label>{selected === 'artist' ? 'Tell us about your music' : 'Notes'}<textarea name="notes" rows={3} maxLength={dinner ? 730 : 1000} /></label>
-      {accepting && <><div className={styles.formRow}><label>Name<input name="name" autoComplete="name" maxLength={100} required /></label>
-        <label>Email<input name="email" autoComplete="email" type="email" maxLength={254} required /></label></div>
+      {accepting && <><div className={styles.formRow}><label>Name<input name="name" autoComplete="name" maxLength={100} /></label>
+        <label>Email<input name="email" autoComplete="email" type="email" maxLength={254} /></label></div>
         <button value="send" disabled={sending || submitted}>{sending ? 'Sending…' : 'Register interest'}</button></>}
       {selected && !accepting && <p className={styles.formNote}>Enquiries for this experience are closed. You can still save the plan for yourself.</p>}
       <button value="save" disabled={sending}>Save my itinerary</button><p role="status">{message}</p>

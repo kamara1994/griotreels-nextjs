@@ -124,3 +124,9 @@ main { isolation: isolate; }
 .site-header .header-reserve::after { content:'↗'; }
 .site-header .header-reserve:hover { background:#394f43; color:white; }
 @media(max-width:380px){.site-header{padding-inline:10px}.site-header .header-reserve{padding-inline:11px}.header-actions{gap:3px}}
+@media(max-width:700px){
+  .site-header .brand,.header-actions { flex-shrink:0; }
+  .site-header .brand strong,.header-actions .header-reserve { white-space:nowrap; }
+  .header-actions { margin-left:auto; }
+}
+@media(max-width:380px){.site-header .brand{gap:6px}.site-header .brand strong{letter-spacing:1.2px}}

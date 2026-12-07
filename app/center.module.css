@@ -40,3 +40,4 @@
 @media(max-width:600px){.center{padding-top:68px}.mast{padding-block:24px}.eyebrow{margin-bottom:8px}.intro p{font-size:.94rem}}
 .mobileDoors { display:none; }
 @media(max-width:700px){.mobileDoors{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #c6bba7}.mobileDoors a{padding:14px 0;text-align:center;text-decoration:none;font:600 .8rem/1.4 var(--sans);color:inherit}.mobileDoors a+a{border-left:1px solid #c6bba7}}
+@media(max-width:700px){.intro > a {display:none}}
