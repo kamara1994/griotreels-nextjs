@@ -1,4 +1,5 @@
 import { divisions, type DivisionSlug } from '../group/divisions';
+import { originals } from '../lib/experiences';
 import { reservationOptions } from '../reserve/options';
 
 type Destination = { title: string; href: string; group: string; keywords?: string };
@@ -16,12 +17,17 @@ export const businessHighlights = {
 
 export const quickDestinations: Destination[] = [
   ...divisions.map(({ name, slug }) => ({ title: name, href: `/group/${slug}`, group: 'Businesses' })),
-  { title: 'Venue tour', href: '/#flagship', group: 'Griot Reels Center', keywords: 'building venue event rooms terraces spaces' },
+  { title: 'What’s on', href: '/whats-on', group: 'Programming', keywords: 'events calendar Griot Nights Griot Sessions programming' },
+  { title: 'Venue tour', href: '/visit', group: 'Griot Reels Center', keywords: 'building venue event rooms terraces spaces' },
   { title: 'Plan a booking', href: '/reserve', group: 'Reservations', keywords: 'reserve booking dates party guest' },
 ];
 
 export const directory: Destination[] = [
   ...quickDestinations,
+  { title: 'Press & partnerships', href: '/press', group: 'Griot Reels Center', keywords: 'brand assets images media sponsor' },
+  { title: 'Event & partnership planner', href: '/plan', group: 'Planning',
+    keywords: 'sponsor partner franchise artist multiple rooms host venue catering' },
+  ...originals.map((story) => ({ title: story.title, href: `/originals/${story.slug}`, group: 'Original series', keywords: story.themes })),
   { title: 'Rear terrace', href: '/#rear-view', group: 'Griot Reels Center', keywords: 'back exterior pool spa pergola fire pit' },
   ...divisions.flatMap(({ slug, name, tabs }) => [
     { ...businessHighlights[slug], group: name },

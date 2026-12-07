@@ -39,7 +39,17 @@ export default function Home() {
           <a href="#flagship">Venue tour</a>
         </nav>
       </header>
+      <nav className={styles.intentLinks} aria-label="Explore Griot Reels experiences">
+        <Link href="/originals"><strong>Watch</strong><span>Original films and series</span></Link>
+        <Link href="/group/kitchen#signature-dishes"><strong>Dine</strong><span>Explore the Kitchen menu</span></Link>
+        <Link href="/group/music#studio-services"><strong>Record</strong><span>Discover Music services</span></Link>
+        <Link href="/whats-on"><strong>Attend</strong><span>Explore Griot programming</span></Link>
+      </nav>
       <ArchitectureViews />
+      <div className={styles.featureLinks}>
+        <Link href="/visit">Tour the center by floor</Link>
+        <Link href="/whats-on">Explore what’s on</Link>
+      </div>
       <section id="businesses" className={styles.directory} aria-labelledby="business-title">
         <h2 id="business-title">Business directory</h2>
         <nav className={styles.businessDirectory} aria-label="Explore the four businesses">
@@ -59,7 +69,7 @@ export default function Home() {
       <FlagshipTour />
       <section className={styles.plannerCallout} aria-labelledby="planner-title">
         <div><h2 id="planner-title">Planning an event?</h2><p>Choose a space and prepare a booking brief for your group.</p></div>
-        <Link href="/reserve">Open the planner</Link>
+        <Link href="/plan">Build an event brief</Link>
       </section>
     </main>
     <Footer />

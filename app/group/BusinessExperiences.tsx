@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { originals } from '../lib/experiences';
 import { getPublicReleases } from '../lib/releases';
 import styles from './experiences.module.css';
 
@@ -7,12 +8,6 @@ const food = [
   { slug: 'cassava', name: 'Cassava leaf stew', note: 'Finely ground cassava leaves simmered with smoked fish and served with steamed rice.' },
   { slug: 'grill', name: 'Chargrilled chicken & jollof', note: 'Charred chicken, tomato-seasoned rice, and sweet fried plantains.' },
   { slug: 'groundnut', name: 'Groundnut stew', note: 'Slow-cooked chicken in a rich peanut sauce, served over steamed rice.' },
-] as const;
-
-const originals = [
-  { slug: 'sacrifice', title: 'Sacrifice', themes: 'Family, migration, legacy' },
-  { slug: 'vows', title: 'Broken Vows', themes: 'Love, betrayal, secrets' },
-  { slug: 'grace', title: 'Ashes to Grace', themes: 'Faith, redemption, purpose' },
 ] as const;
 
 export async function CinemaExperience() {
@@ -35,7 +30,7 @@ export async function CinemaExperience() {
           <h2 id="lineup-title">{releases.length ? 'Available to watch' : 'Original series lineup'}</h2>
           <p>{releases.length ? 'Explore the approved Griot Reels catalogue.' : 'Series previews. Premiere dates are pending.'}</p>
         </div>
-        <Link className={styles.secondary} href={releases.length ? '/releases' : '/group/cinema/films'}>
+        <Link className={styles.secondary} href={releases.length ? '/releases' : '/originals'}>
           {releases.length ? 'All releases' : 'Explore the series'}
         </Link>
       </header>
@@ -45,10 +40,10 @@ export async function CinemaExperience() {
           <div><h3>{release.title}</h3><p>{release.seriesTitle}</p><span>Watch details</span></div>
         </Link>)}
       </div> : <div className={styles.grid}>
-        {originals.map((series) => <article className={`${styles.card} ${styles.poster}`} key={series.slug}>
-          <Image src={`/experience/poster-${series.slug}.webp`} alt="" width={720} height={1080} sizes="(max-width: 650px) 82vw, 28vw" />
-          <div><h3>{series.title}</h3><p>{series.themes}</p></div>
-        </article>)}
+        {originals.map((series) => <Link href={`/originals/${series.slug}`} className={`${styles.card} ${styles.poster}`} key={series.slug}>
+          <Image src={series.image} alt="" width={720} height={1080} sizes="(max-width: 650px) 82vw, 28vw" />
+          <div><h3>{series.title}</h3><p>{series.themes}</p><span>Explore the series</span></div>
+        </Link>)}
       </div>}
     </section>
     <section className={`${styles.section} ${styles.callout}`}>
@@ -106,7 +101,7 @@ export function MusicExperience() {
     </section>
     <section className={`${styles.section} ${styles.callout}`}>
       <div><h2>Plan a recording session</h2><p>Prepare a studio brief with your preferred date and group size.</p></div>
-      <Link className={styles.primary} href="/reserve?experience=music">Start a studio brief</Link>
+      <Link className={styles.primary} href="/plan?type=artist">Start a studio brief</Link>
     </section>
   </div>;
 }
@@ -123,7 +118,7 @@ export function LiveExperience() {
       </div>
     </section>
     <section className={styles.section} aria-labelledby="live-desk">
-      <h2 id="live-desk">On the editorial desk</h2>
+      <header className={styles.sectionHeader}><h2 id="live-desk">On the editorial desk</h2><Link className={styles.secondary} href="/whats-on">Explore upcoming formats</Link></header>
       <div className={styles.grid}>
         {[
           ['News', 'Film and music releases, festivals, and the people making the work.', '/group/live/news'],
